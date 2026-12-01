@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit album · Palmeras en la Mancha Records</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="module" src="../js/album-edit.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="shell">
+    <h1>Edit album</h1>
+    <p id="status" role="status"></p>
+
+    <form id="album-form" hidden>
+      <label>Title
+        <input name="title" maxlength="120" required>
+      </label>
+
+      <label>Artist
+        <input name="artist" maxlength="120" required>
+      </label>
+
+      <label>Genre
+        <input name="genre" maxlength="80" required>
+      </label>
+
+      <label>Release year
+        <input name="year" type="number" min="1" max="9999" step="1" required>
+      </label>
+
+      <label>Tracks (one title per line)
+        <textarea name="tracks" rows="5"></textarea>
+      </label>
+
+      <p id="form-error" role="alert"></p>
+
+      <div class="flex flex-wrap gap-2">
+        <a id="cancel-edit" class="button" href="./albums.html">Cancel</a>
+        <button type="submit" class="primary">Save changes</button>
+      </div>
+    </form>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  color: #24241c;
+  background: #f7f5ee;
+  font-family: system-ui, sans-serif;
+}
+
+.shell { width: min(94%, 68rem); margin-inline: auto; padding-block: 1rem; }
+header { background: #22231b; color: #f7f5ee; }
+header a { font-weight: 750; }
+a { text-decoration: underline; text-underline-offset: .15em; }
+h1 { margin-block: .6rem 1rem; font: bold clamp(2rem, 6vw, 4rem)/1.1 Georgia, serif; }
+h2 { margin-block: 1rem .5rem; font-size: 1.25rem; font-weight: 750; }
+p { margin-block: .5rem; }
+section { margin-block: 1.75rem; }
+.card { padding: 1rem; border: 1px solid #d5d0bf; background: #fffdf6; }
+.cover { aspect-ratio: 1; background: #d5d0bf; }
+.cover-sunroom { background: repeating-radial-gradient(circle at 60% 48%, #f6d582 0 11%, #c76935 12% 21%); }
+.cover-orchard { background: repeating-linear-gradient(45deg, #344720 0 9%, #89924e 10% 18%); }
+.cover-atlas { background: repeating-radial-gradient(ellipse at 40% 100%, #142e4c 0 9%, #567795 10% 13%); }
+
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid #a7a58f;
+  background: #fffdf6;
+  color: #24241c;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .6; cursor: default; }
+button[aria-pressed="true"], .primary { background: #d3ec68; border-color: #839437; }
+.danger, [role="alert"] { color: #8d291f; }
+:focus-visible { outline: 3px solid #728226; outline-offset: 3px; }
+#status:not(:empty) { font-weight: 650; color: #44530c; }
+
+#album-form { max-width: 42rem; }
+label { display: block; margin-bottom: .85rem; font-weight: 650; }
+input, textarea {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .5rem;
+  border: 1px solid #a7a58f;
+  background: #fffdf6;
+  font-weight: 400;
+}
+
+dialog {
+  width: min(92vw, 30rem);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 1.25rem;
+  border: 1px solid #a7a58f;
+  background: #f7f5ee;
+}
+dialog::backdrop { background: #0008; }
