@@ -8,10 +8,13 @@
     <script type="module" src="js/header.js"></script>
   </head>
 
-  <body>
+  <body class="home-page">
     <header class="site-header">
       <a class="site-header__brand" href="index.html" aria-label="Ir a Inicio">
-        <span>Logo</span>
+        <img
+          src="Logotipo%20retro%20Palmeras%20en%20la%20Mancha.png"
+          alt="Palmeras en la Mancha Records"
+        >
       </a>
 
       <form class="site-header__search" role="search">
@@ -20,6 +23,7 @@
           name="search"
           type="search"
           placeholder="Título o artista"
+          aria-label="Buscar álbum por título o artista"
         >
         <button type="button">Buscar</button>
       </form>
@@ -40,8 +44,11 @@
         </div>
       </section>
 
-      <section aria-labelledby="best-sellers-title">
-        <h2 id="best-sellers-title">Álbumes más vendidos</h2>
+      <section class="best-sellers" aria-labelledby="best-sellers-title">
+        <div class="best-sellers__header">
+          <h2 id="best-sellers-title">Álbumes más vendidos</h2>
+          <a class="best-sellers__link" href="pages/albums.html">Ver álbumes &rarr;</a>
+        </div>
 
         <div id="best-sellers-grid" class="best-sellers-grid">
           <article class="album-card">
@@ -111,8 +118,8 @@
       <section aria-labelledby="contact-title">
         <h2 id="contact-title">Contacto</h2>
         <address>
-          <p>Email de prueba: hola@palmeras-en-la-mancha.example</p>
-          <p>Teléfono de prueba: +34 XXX XXX XXX</p>
+          <p>Email: hola@palmeras-en-la-mancha.example</p>
+          <p>Teléfono: +34 XXX XXX XXX</p>
         </address>
       </section>
 
