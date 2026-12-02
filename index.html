@@ -14,7 +14,6 @@
       </a>
 
       <form class="site-header__search" role="search">
-        <label for="site-search">Buscar álbum</label>
         <input
           id="site-search"
           name="search"
@@ -45,44 +44,75 @@
 
         <div id="best-sellers-grid" class="best-sellers-grid">
           <article class="album-card">
-            <div class="album-card__cover" aria-hidden="true">Portada de prueba</div>
-            <h3>Álbum de prueba 1</h3>
-            <p class="album-card__artist">Artista de prueba 1</p>
-            <p class="album-card__price">Precio provisional: 12,00 €</p>
+            <div class="album-card__cover">
+              <img
+                src="https://en.wikipedia.org/wiki/Special:FilePath/Michael_Jackson_-_Thriller.png"
+                alt="Portada de Thriller, de Michael Jackson"
+              >
+            </div>
+            <h3>Thriller</h3>
+            <p class="album-card__artist">Michael Jackson</p>
+            <p class="album-card__price">Desde 9,99 €</p>
           </article>
 
           <article class="album-card">
-            <div class="album-card__cover" aria-hidden="true">Portada de prueba</div>
-            <h3>Álbum de prueba 2</h3>
-            <p class="album-card__artist">Artista de prueba 2</p>
-            <p class="album-card__price">Precio provisional: 15,00 €</p>
+            <div class="album-card__cover">
+              <img
+                src="https://en.wikipedia.org/wiki/Special:FilePath/Taylor_Swift_-_1989.png"
+                alt="Portada de 1989, de Taylor Swift"
+              >
+            </div>
+            <h3>1989</h3>
+            <p class="album-card__artist">Taylor Swift</p>
+            <p class="album-card__price">Desde 10,99 €</p>
           </article>
 
           <article class="album-card">
-            <div class="album-card__cover" aria-hidden="true">Portada de prueba</div>
-            <h3>Álbum de prueba 3</h3>
-            <p class="album-card__artist">Artista de prueba 3</p>
-            <p class="album-card__price">Precio provisional: 18,00 €</p>
+            <div class="album-card__cover">
+              <img
+                src="https://en.wikipedia.org/wiki/Special:FilePath/Dua_Lipa_-_Future_Nostalgia_(Official_Album_Cover).png"
+                alt="Portada de Future Nostalgia, de Dua Lipa"
+              >
+            </div>
+            <h3>Future Nostalgia</h3>
+            <p class="album-card__artist">Dua Lipa</p>
+            <p class="album-card__price">Desde 10,99 €</p>
           </article>
 
           <article class="album-card">
-            <div class="album-card__cover" aria-hidden="true">Portada de prueba</div>
-            <h3>Álbum de prueba 4</h3>
-            <p class="album-card__artist">Artista de prueba 4</p>
-            <p class="album-card__price">Precio provisional: 20,00 €</p>
+            <div class="album-card__cover">
+              <img
+                src="https://en.wikipedia.org/wiki/Special:FilePath/NirvanaNevermindalbumcover.jpg"
+                alt="Portada de Nevermind, de Nirvana"
+              >
+            </div>
+            <h3>Nevermind</h3>
+            <p class="album-card__artist">Nirvana</p>
+            <p class="album-card__price">Desde 9,99 €</p>
           </article>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-title">
+        <div class="about-section__content">
+          <h2 id="about-title">Sobre nosotros</h2>
+          <p>
+            En Palmeras en la Mancha Records creemos que cada disco guarda una
+            historia y merece volver a sonar. Queremos que descubrir música sea
+            tan especial como escucharla: desde clásicos que nunca pasan de
+            moda hasta álbumes que quizá aún no conocías.
+          </p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer" id="contacto">
-      <section aria-labelledby="about-title">
-        <h2 id="about-title">Sobre nosotros</h2>
-        <p>
-          Palmeras en la Mancha Records es una tienda de discos ficticia creada
-          como proyecto académico. Nos gusta reunir álbumes para descubrir,
-          coleccionar y escuchar en distintos formatos.
-        </p>
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">Contacto</h2>
+        <address>
+          <p>Email de prueba: hola@palmeras-en-la-mancha.example</p>
+          <p>Teléfono de prueba: +34 XXX XXX XXX</p>
+        </address>
       </section>
 
       <section aria-labelledby="social-title">
@@ -94,15 +124,7 @@
         </ul>
       </section>
 
-      <section aria-labelledby="contact-title">
-        <h2 id="contact-title">Contacto</h2>
-        <address>
-          <p>Emai: hola@palmeras-en-la-mancha.example</p>
-          <p>Teléfono: +34 XXX XXX XXX</p>
-        </address>
-      </section>
-
-      <p>&copy; 2026 Palmeras en la Mancha Records · Datos de demostración</p>
+      <p>&copy; 2026 Palmeras en la Mancha Records</p>
     </footer>
   </body>
 </html>
