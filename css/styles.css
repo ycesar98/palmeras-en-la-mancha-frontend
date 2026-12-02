@@ -2,15 +2,53 @@
   box-sizing: border-box;
 }
 
+.best-sellers {
+  margin: clamp(2rem, 4vw, 3rem) 0;
+  padding: 0 clamp(0.25rem, 1vw, 0.75rem);
+}
+
+.best-sellers__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.best-sellers h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.best-sellers__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #222;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.best-sellers__link:hover {
+  opacity: 0.65;
+}
+
+.best-sellers__link:focus-visible {
+  outline: 3px solid #6b7280;
+  outline-offset: 3px;
+}
+
 .best-sellers-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
 }
 
 .album-card {
   padding: 1rem;
-  border: 1px solid #d1d5db;
+  border: 3px solid #d1d5db;
   border-radius: 0.75rem;
 }
 
@@ -65,8 +103,17 @@
 }
 
 .site-header__brand {
-  font-weight: 700;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.site-header__brand img {
+  display: block;
+  width: auto;
+  max-width: 180px;
+  height: clamp(2.5rem, 5vw, 4rem);
+  object-fit: contain;
 }
 
 .site-header__search {
@@ -147,6 +194,7 @@
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
+/* Sobre nosotros */
 .about-section {
   display: flex;
   align-items: center;
@@ -184,6 +232,7 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
+/* Footer */
 .site-footer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,6 +271,7 @@
   font-size: 0.875rem;
 }
 
+/* Adaptación a distintos tamaños */
 @media (min-width: 480px) {
   .best-sellers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
