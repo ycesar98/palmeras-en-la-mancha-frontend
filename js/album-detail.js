@@ -1,48 +1,46 @@
-import { getAlbum, updateAlbum } from './api.js'
+import { getAlbum } from './api.js'
 import { setupHeader } from './albums.js'
-import { detailUrl, fillAlbumForm, readAlbumChanges, showStatus } from './album-form.js'
+import { showStatus } from './album-form.js'
 
 setupHeader()
 
-const id = new URLSearchParams(location.search).get('id')
-const album = getAlbum(id)
-const form = document.querySelector('#album-form')
-const error = document.querySelector('#form-error')
+const params = new URLSearchParams(location.search)
+const albumId = params.get('id')
+const album = getAlbum(albumId)
 
 if (!album) {
-  showStatus('Album unavailable.')
+  showStatus('Álbum no disponible.')
 } else {
-  const backToAlbum = detailUrl(album.id)
-  document.querySelector('#cancel-edit').href = backToAlbum
-  fillAlbumForm(form, album)
-  form.hidden = false
+  const title = document.createElement('h1')
+  title.textContent = album.title
+  const albumInfo = document.createElement('p')
+  albumInfo.textContent = `${album.artist}, ${album.genre} (${album.year})`
 
-  form.onsubmit = event => {
-    event.preventDefault()
-    error.textContent = ''
+  const albumDetail = document.querySelector('#album-detail')
+  albumDetail.append(title, albumInfo)
 
-    let changes
-    try {
-      changes = readAlbumChanges(form, album)
-    } catch (validationError) {
-      error.textContent = validationError.message
-      return
+  if (album.tracks.length > 0) {
+    const tracksHeading = document.createElement('h2')
+    tracksHeading.textContent = 'Canciones'
+    const trackList = document.createElement('ol')
+
+    for (const track of album.tracks) {
+      const item = document.createElement('li')
+      item.textContent = track
+      trackList.append(item)
     }
 
-    if (!Object.keys(changes).length) {
-      location.assign(backToAlbum)
-      return
-    }
+    albumDetail.append(tracksHeading, trackList)
+  }
 
-    try {
-      updateAlbum(album.id, changes)
-    } catch {
-      error.textContent = 'The changes could not be saved.'
-      return
-    }
+  const editLink = document.createElement('a')
+  editLink.href = `./album-edit.html?${new URLSearchParams({ id: album.id })}`
+  editLink.textContent = 'Editar álbum'
+  albumDetail.append(editLink)
 
-    const destination = new URL(backToAlbum, location.href)
-    destination.searchParams.set('notice', 'saved')
-    location.assign(destination)
+  if (params.get('notice') === 'saved') {
+  showStatus('Cambios guardados.')
+  params.delete('notice')
+  history.replaceState(null, '', `?${params}`)
   }
 }
