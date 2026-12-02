@@ -2,7 +2,8 @@
   box-sizing: border-box;
 }
 
-.best-sellers-grid {
+.best-sellers-grid,
+#catalog {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
@@ -223,13 +224,15 @@
 }
 
 @media (min-width: 480px) {
-  .best-sellers-grid {
+  .best-sellers-grid,
+  #catalog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 900px) {
-  .best-sellers-grid {
+  .best-sellers-grid,
+  #catalog {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -238,4 +241,65 @@
   .site-footer {
     grid-template-columns: 1fr;
   }
+}
+
+#catalog .cover-sunroom {
+  background-image: repeating-radial-gradient(circle at 60% 48%, #f6d582 0 11%, #c76935 12% 21%);
+}
+
+#catalog .cover-orchard {
+  background-image: repeating-linear-gradient(45deg, #344720 0 9%, #89924e 10% 18%);
+}
+
+#catalog .cover-atlas {
+  background-image: repeating-radial-gradient(ellipse at 40% 100%, #142e4c 0 9%, #567795 10% 13%);
+}
+
+.shell {
+  width: min(94%, 68rem);
+  margin-inline: auto;
+  padding-block: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.shell a {
+  color: inherit;
+}
+
+#album-form {
+  max-width: 42rem;
+}
+
+#album-form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+#album-form input,
+#album-form textarea {
+  width: 100%;
+  display: block;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  font: inherit;
+  font-weight: normal;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+dialog {
+  width: min(92%, 30rem);
+  padding: 1.25rem;
+  border: 1px solid #666;
+  overflow-wrap: anywhere;
+}
+
+dialog::backdrop {
+  background: #0008;
 }
