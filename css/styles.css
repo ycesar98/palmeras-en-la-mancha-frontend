@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+}
+
+.best-sellers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.album-card {
+  padding: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+}
+
+.album-card__cover {
+  display: grid;
+  aspect-ratio: 1 / 1;
+  place-items: center;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.album-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.album-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.album-card__artist {
+  margin: 0;
+  color: #6b7280;
+}
+
+.album-card__price {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid #d1d5dc;
+  background-color: #fff;
+  color: #222;
+}
+
+.site-header__brand,
+.site-header__nav a,
+.site-header__cart {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header__brand {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-header__search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0 0 0 clamp(1rem, 4vw, 3rem);
+}
+
+.site-header__search input {
+  width: clamp(9rem, 18vw, 16rem);
+}
+
+.site-header__search input,
+.site-header__search button,
+.site-header__cart {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cfd5dc;
+  border-radius: 0.4rem;
+  background-color: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.site-header button {
+  cursor: pointer;
+}
+
+.site-header__nav a:hover,
+.site-header__brand:hover,
+.site-header__cart:hover,
+.site-header__search button:hover {
+  background-color: #f3f4f6;
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.site-header input:focus-visible {
+  outline: 3px solid #6b7280;
+  outline-offset: 3px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: clamp(16rem, 32vw, 26rem);
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: 0.75rem;
+  background-color: #222;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.65) 0%,
+      rgba(0, 0, 0, 0.3) 50%,
+      rgba(0, 0, 0, 0.1) 100%
+    ),
+    url("https://png.pngtree.com/thumb_back/fw800/background/20251223/pngtree-vintage-vinyl-records-in-a-cluttered-music-store-with-warm-lighting-image_20789793.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fff;
+}
+
+.hero h1 {
+  max-width: 20ch;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.about-section {
+  display: flex;
+  align-items: center;
+  min-height: clamp(15rem, 26vw, 22rem);
+  margin: 3rem 0;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border-radius: 0.75rem;
+  background-color: #222;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.45) 55%,
+      rgba(0, 0, 0, 0.2) 100%
+    ),
+    url("https://vinylclubbarcelona.com/wp-content/uploads/2024/02/banner_web_VCB_v1.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fff;
+}
+
+.about-section__content {
+  max-width: 60ch;
+}
+
+.about-section__content h2 {
+  margin: 0 0 0.75rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.about-section__content p {
+  margin: 0;
+  line-height: 1.6;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid #d1d5dc;
+  background-color: #fff;
+  color: #222;
+}
+
+.site-footer h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.site-footer p,
+.site-footer ul {
+  margin: 0.3rem 0;
+  line-height: 1.4;
+}
+
+.site-footer ul {
+  padding-left: 1.2rem;
+}
+
+.site-footer address {
+  font-style: normal;
+}
+
+.site-footer > p:last-child {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid #d1d5dc;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 480px) {
+  .best-sellers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .best-sellers-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+}

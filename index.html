@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Palmeras en la Mancha Records</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="site-header__brand" href="index.html" aria-label="Ir a Inicio">
+        <span>Logo</span>
+      </a>
+
+      <form class="site-header__search" role="search">
+        <input
+          id="site-search"
+          name="search"
+          type="search"
+          placeholder="Título o artista"
+        >
+        <button type="button">Buscar</button>
+      </form>
+
+      <nav class="site-header__nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="pages/albums.html">Catálogo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a class="site-header__cart" href="#carrito">Carrito</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <h1 id="hero-title">Palmeras en la Mancha Records</h1>
+        </div>
+      </section>
+
+      <section aria-labelledby="best-sellers-title">
+        <h2 id="best-sellers-title">Álbumes más vendidos</h2>
+
+        <div id="best-sellers-grid" class="best-sellers-grid">
+          <article class="album-card">
+            <div class="album-card__cover">
+              <img
+                src="https://en.wikipedia.org/wiki/Special:FilePath/Michael_Jackson_-_Thriller.png"
+                alt="Portada de Thriller, de Michael Jackson"
+              >
+            </div>
+            <h3>Thriller</h3>
+            <p class="album-card__artist">Michael Jackson</p>
+            <p class="album-card__price">Desde 9,99 €</p>
+          </article>
+
+          <article class="album-card">
+            <div class="album-card__cover">
+              <img
+                src="https://en.wikipedia.org/wiki/Special:FilePath/Taylor_Swift_-_1989.png"
+                alt="Portada de 1989, de Taylor Swift"
+              >
+            </div>
+            <h3>1989</h3>
+            <p class="album-card__artist">Taylor Swift</p>
+            <p class="album-card__price">Desde 10,99 €</p>
+          </article>
+
+          <article class="album-card">
+            <div class="album-card__cover">
+              <img
+                src="https://en.wikipedia.org/wiki/Special:FilePath/Dua_Lipa_-_Future_Nostalgia_(Official_Album_Cover).png"
+                alt="Portada de Future Nostalgia, de Dua Lipa"
+              >
+            </div>
+            <h3>Future Nostalgia</h3>
+            <p class="album-card__artist">Dua Lipa</p>
+            <p class="album-card__price">Desde 10,99 €</p>
+          </article>
+
+          <article class="album-card">
+            <div class="album-card__cover">
+              <img
+                src="https://en.wikipedia.org/wiki/Special:FilePath/NirvanaNevermindalbumcover.jpg"
+                alt="Portada de Nevermind, de Nirvana"
+              >
+            </div>
+            <h3>Nevermind</h3>
+            <p class="album-card__artist">Nirvana</p>
+            <p class="album-card__price">Desde 9,99 €</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-title">
+        <div class="about-section__content">
+          <h2 id="about-title">Sobre nosotros</h2>
+          <p>
+            En Palmeras en la Mancha Records creemos que cada disco guarda una
+            historia y merece volver a sonar. Queremos que descubrir música sea
+            tan especial como escucharla: desde clásicos que nunca pasan de
+            moda hasta álbumes que quizá aún no conocías.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">Contacto</h2>
+        <address>
+          <p>Email de prueba: hola@palmeras-en-la-mancha.example</p>
+          <p>Teléfono de prueba: +34 XXX XXX XXX</p>
+        </address>
+      </section>
+
+      <section aria-labelledby="social-title">
+        <h2 id="social-title">Redes sociales</h2>
+        <ul>
+          <li>Instagram: @palmeras_records_demo</li>
+          <li>TikTok: @palmeras_records_demo</li>
+          <li>YouTube: Palmeras Records Demo</li>
+        </ul>
+      </section>
+
+      <p>&copy; 2026 Palmeras en la Mancha Records</p>
+    </footer>
+  </body>
+</html>
