@@ -21,7 +21,7 @@ Con FastAPI en marcha en el puerto 8000, abre el catálogo y pulsa **Ver catálo
 - Busca por título, artista o formato desde la cabecera. En el catálogo puedes combinar la búsqueda con los filtros de artista, género y formato. Cada página muestra hasta 16 resultados.
 - En **Nuevo álbum**, indica título, artista, género, año y al menos un precio. La portada y las canciones son opcionales. Un precio vacío indica que ese formato no está disponible. Cero indica que es gratuito.
 - Desde la ficha puedes elegir una edición y añadirla al carrito. Añadir la misma edición incrementa su cantidad. El carrito muestra las líneas por formato, el total y la acción de quitar cada línea.
-- La edición usa el mismo formulario. Eliminar un álbum requiere confirmación y también elimina sus líneas del carrito.
+- La edición usa el mismo formulario y conserva los precios existentes. Eliminar un álbum requiere confirmación y también elimina sus líneas del carrito.
 
 ## Organización
 

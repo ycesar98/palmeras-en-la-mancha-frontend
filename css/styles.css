@@ -57,7 +57,7 @@ button {
 .best-sellers h2,
 #recommendations h2,
 .about-section__content h2,
-dialog:has(> [data-close]) h2 {
+dialog > h2 {
   font-size: clamp(1.5rem, 2.5vw, 1.875rem);
 }
 
@@ -735,27 +735,26 @@ button.album-action {
 
 dialog {
   width: min(92%, 30rem);
-  padding: 1.25rem;
-  border: 1px solid var(--color-text-secondary);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
   background-color: var(--color-background);
   color: var(--color-text);
   overflow-wrap: anywhere;
 }
 
-/* Account and cart have a single close action directly inside the dialog. */
-dialog[open]:has(> [data-close]) {
+dialog[open],
+.delete-confirmation {
   display: grid;
   gap: 1rem;
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border-color: var(--color-border);
-  border-radius: 0.75rem;
 }
 
-dialog:has(> [data-close]) > :is(h2, p, ul) {
+dialog > :is(h2, p, ul),
+.delete-confirmation p {
   margin: 0;
 }
 
-dialog:has(> [data-close]) > ul {
+dialog > ul {
   padding-inline-start: 1.25rem;
   line-height: 1.5;
 }
@@ -763,6 +762,15 @@ dialog:has(> [data-close]) > ul {
 dialog > [data-close] {
   justify-self: end;
   cursor: pointer;
+}
+
+.delete-confirmation .form-actions {
+  justify-content: flex-end;
+}
+
+.album-action--danger {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 dialog::backdrop {

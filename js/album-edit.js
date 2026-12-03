@@ -1,5 +1,5 @@
 import { createAlbum, getAlbum, updateAlbum } from './api.js'
-import { fillAlbumForm, readAlbumForm } from './album-form.js'
+import { fillAlbumForm, readAlbumForm, showPriceFields } from './album-form.js'
 import { catalogPageUrl, detailUrl, showStatus } from './ui.js'
 
 const params = new URLSearchParams(location.search)
@@ -16,6 +16,7 @@ if (!creating && !album) {
     document.title = 'Nuevo álbum · Palmeras en la Mancha Records'
     document.querySelector('h1').textContent = 'Nuevo álbum'
     form.querySelector('[type="submit"]').textContent = 'Crear álbum'
+    showPriceFields(form)
   }
   document.querySelector('#cancel-edit').href = creating ? catalogPageUrl(page) : detailUrl(album.id, page)
   fillAlbumForm(form, album)
@@ -26,7 +27,7 @@ if (!creating && !album) {
     error.textContent = ''
     let fields
     try {
-      fields = readAlbumForm(form)
+      fields = readAlbumForm(form, creating)
     } catch (validationError) {
       error.textContent = validationError.message
       return
