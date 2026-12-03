@@ -57,7 +57,7 @@ button {
 .best-sellers h2,
 #recommendations h2,
 .about-section__content h2,
-dialog:has(> [data-close]) h2 {
+dialog > h2 {
   font-size: clamp(1.5rem, 2.5vw, 1.875rem);
 }
 
@@ -473,6 +473,17 @@ dialog > [data-close]:is(:hover, :focus-visible),
   color: var(--color-text-secondary);
 }
 
+#catalog .album-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.5rem;
+}
+
+.album-card__year {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
 .album-card__actions {
   gap: 0.5rem;
   margin-block-start: auto;
@@ -491,6 +502,7 @@ dialog > [data-close]:is(:hover, :focus-visible),
 
 .catalog-pagination:not([hidden]) {
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: 0.75rem;
   margin-block-start: 1.5rem;
@@ -706,6 +718,10 @@ dialog > [data-close]:is(:hover, :focus-visible),
   border-color: var(--color-text-secondary);
 }
 
+.album-action[hidden] {
+  display: none;
+}
+
 button.album-action {
   cursor: pointer;
 }
@@ -729,27 +745,26 @@ button.album-action {
 
 dialog {
   width: min(92%, 30rem);
-  padding: 1.25rem;
-  border: 1px solid var(--color-text-secondary);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
   background-color: var(--color-background);
   color: var(--color-text);
   overflow-wrap: anywhere;
 }
 
-/* Account and cart have a single close action directly inside the dialog. */
-dialog[open]:has(> [data-close]) {
+dialog[open],
+.delete-confirmation {
   display: grid;
   gap: 1rem;
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border-color: var(--color-border);
-  border-radius: 0.75rem;
 }
 
-dialog:has(> [data-close]) > :is(h2, p, ul) {
+dialog > :is(h2, p, ul),
+.delete-confirmation p {
   margin: 0;
 }
 
-dialog:has(> [data-close]) > ul {
+dialog > ul {
   padding-inline-start: 1.25rem;
   line-height: 1.5;
 }
@@ -759,11 +774,20 @@ dialog > [data-close] {
   cursor: pointer;
 }
 
+.delete-confirmation .form-actions {
+  justify-content: flex-end;
+}
+
+.album-action--danger {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 dialog::backdrop {
   background: rgba(var(--color-shadow-rgb), 0.53);
 }
 
-.catalog-heading, .catalog-filters, #format-prices {
+.catalog-heading, .catalog-filters:not([hidden]), #format-prices {
   display: flex;
   align-items: end;
   flex-wrap: wrap;
@@ -810,3 +834,7 @@ dialog::backdrop {
 .api-docs { max-width: 54rem; line-height: 1.6; }
 .api-docs pre { padding: 1rem; overflow-x: auto; background: var(--color-surface-muted); }
 #cart-feedback:empty, dialog [role="alert"]:empty { display: none; }
+
+#featured-status:empty {
+  display: none;
+}

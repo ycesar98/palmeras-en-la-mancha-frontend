@@ -1,21 +1,32 @@
-import { createAlbum, getAlbum, updateAlbum } from './api.js'
-import { fillAlbumForm, readAlbumForm } from './album-form.js'
+import { albumSource } from './album-source.js'
+import { fillAlbumForm, readAlbumForm, showPriceFields } from './album-form.js'
 import { catalogPageUrl, detailUrl, showStatus } from './ui.js'
 
 const params = new URLSearchParams(location.search)
-const album = getAlbum(params.get('id'))
 const creating = params.get('new') === '1' && !params.has('id')
 const page = params.get('page')
 const form = document.querySelector('#album-form')
 const error = document.querySelector('#form-error')
 
-if (!creating && !album) {
-  showStatus('Álbum no disponible.')
-} else {
+showStatus('Cargando formulario…')
+try {
+  const album = creating ? null : await albumSource.getAlbum(params.get('id'))
+  showStatus('')
+  initializeForm(album)
+} catch {
+  showStatus('No se pudo cargar el formulario. Comprueba la conexión con el servidor.')
+}
+
+function initializeForm(album) {
+  if (!creating && !album) {
+    showStatus('Álbum no disponible.')
+    return
+  }
   if (creating) {
     document.title = 'Nuevo álbum · Palmeras en la Mancha Records'
     document.querySelector('h1').textContent = 'Nuevo álbum'
     form.querySelector('[type="submit"]').textContent = 'Crear álbum'
+    showPriceFields(form)
   }
   document.querySelector('#cancel-edit').href = creating ? catalogPageUrl(page) : detailUrl(album.id, page)
   fillAlbumForm(form, album)
@@ -26,7 +37,7 @@ if (!creating && !album) {
     error.textContent = ''
     let fields
     try {
-      fields = readAlbumForm(form)
+      fields = readAlbumForm(form, creating)
     } catch (validationError) {
       error.textContent = validationError.message
       return
@@ -44,8 +55,8 @@ if (!creating && !album) {
     submit.disabled = true
     let savedAlbum = album
     try {
-      if (creating) savedAlbum = await createAlbum(fields)
-      else await updateAlbum(album.id, changes)
+      if (creating) savedAlbum = await albumSource.createAlbum(fields)
+      else await albumSource.updateAlbum(album.id, changes)
     } catch {
       submit.disabled = false
       error.textContent = 'No se pudo guardar el álbum.'

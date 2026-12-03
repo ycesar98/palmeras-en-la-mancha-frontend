@@ -36,9 +36,9 @@
         <input type="url" name="cover_url" maxlength="2048" pattern="https?://.+" placeholder="https://…">
       </label>
 
-      <fieldset class="album-edit__wide price-fields">
-        <legend>Precios por formato</legend>
-        <p>Introduce al menos un precio en euros. Deja vacíos los formatos no disponibles.</p>
+      <fieldset class="album-edit__wide price-fields" id="album-prices" hidden disabled>
+        <legend>Precios por formato (opcional)</legend>
+        <p>Indica el precio en euros de cada formato disponible. Puedes dejar todos los campos vacíos.</p>
         <div id="format-prices"></div>
       </fieldset>
       <label class="album-edit__wide">Canciones (un título por línea)

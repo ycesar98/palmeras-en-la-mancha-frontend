@@ -6,7 +6,7 @@
   <title>Catálogo de álbumes · Palmeras en la Mancha Records</title>
   <link rel="stylesheet" href="../css/styles.css">
   <script type="module" src="../js/header.js"></script>
-  <script type="module" src="../js/albums.js"></script>
+  <script type="module" src="../js/catalog.js"></script>
 </head>
 <body>
   <header class="site-header"></header>
@@ -14,7 +14,10 @@
   <main class="shell catalog-content">
     <div class="catalog-heading">
       <h1>Catálogo de álbumes</h1>
-      <a class="album-action" id="new-album" href="./album-edit.html?new=1">Nuevo álbum</a>
+      <div class="form-actions">
+        <a class="album-action" id="new-album" href="./album-edit.html?new=1">Nuevo álbum</a>
+        <a class="album-action album-action--secondary" id="catalog-source" href="?source=demo">Ver demo local</a>
+      </div>
     </div>
     <div class="catalog-filters" aria-label="Filtros del catálogo" role="group">
       <label>Artista <select id="filter-artist"><option value="">Todos</option></select></label>
