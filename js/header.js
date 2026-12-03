@@ -12,13 +12,27 @@ if (header) {
 }
 
 const cartButton = document.querySelector('#cart-button')
-cartButton.addEventListener('click', openCart)
-refreshCartCount()
 
-export function refreshCartCount() {
-  const count = getCart().reduce((sum, item) => sum + item.quantity, 0)
-  cartButton.textContent = `Carrito (${count})`
-}
+cartButton.setAttribute('aria-label', 'Abrir carrito')
+cartButton.innerHTML = `
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+       stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 3h3l3 12h11l3-9H6" />
+    <circle cx="9" cy="20" r="1.3" />
+    <circle cx="18" cy="20" r="1.3" />
+  </svg>
+`
+cartButton.addEventListener('click', openCart)
+
+const userButton = document.querySelector('.site-header__user')
+
+userButton?.addEventListener('click', () => {
+  openDialog('Mi cuenta', `
+    <p>Vista de demostración del área de usuario.</p>
+    <button type="button" data-close autofocus>Cerrar</button>
+  `)
+})
 
 function openCart() {
   const items = getCart()

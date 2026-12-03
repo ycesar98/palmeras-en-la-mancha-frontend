@@ -1,13 +1,44 @@
+:root {
+  --color-background: #ffffff;
+  --color-surface-muted: #f4f4f4;
+  --color-border: #d4d4d4;
+  --color-text-secondary: #666666;
+  --color-text: #222222;
+  /* Accent for small interaction details. */
+  --color-accent: #c84000;
+  --color-shadow-rgb: 0, 0, 0;
+}
+
 * {
   box-sizing: border-box;
 }
 
+body {
+  font-family: system-ui, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+button {
+  font-family: inherit;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border-color: var(--color-text-secondary);
+}
+
 .home-page {
+  --home-section-gap: clamp(1.5rem, 4vw, 2.5rem);
   margin-inline: 0;
+  margin-block-end: 0;
 }
 
 .best-sellers {
-  margin: clamp(2rem, 4vw, 3rem) 0;
+  margin-block-start: var(--home-section-gap);
   padding-inline: 1.5rem;
 }
 
@@ -19,28 +50,38 @@
   flex-wrap: wrap;
 }
 
-.best-sellers h2 {
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+.best-sellers__header h2 {
+  margin: 0;
 }
 
-.best-sellers__link {
+.best-sellers h2,
+.about-section__content h2,
+dialog:has(> [data-close]) h2 {
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+}
+
+.best-sellers__link,
+dialog > [data-close] {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  color: #222;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 700;
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid currentColor;
+  border-radius: 0.375rem;
+  color: var(--color-text);
+  font-size: 1.125rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: opacity 0.2s ease;
 }
 
-.best-sellers__link:hover {
-  opacity: 0.65;
-}
-
-.best-sellers__link:focus-visible {
-  outline: 3px solid #6b7280;
-  outline-offset: 3px;
+.best-sellers__link:is(:hover, :focus-visible),
+dialog > [data-close]:is(:hover, :focus-visible),
+.site-header__nav a:is(:hover, :focus-visible),
+.site-header__cart:is(:hover, :focus-visible),
+.site-header__user:is(:hover, :focus-visible) {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface-muted);
+  color: var(--color-accent);
 }
 
 .best-sellers-grid,
@@ -52,12 +93,12 @@
 
 .best-sellers-grid {
   gap: 1.5rem;
-  margin-top: 1.5rem;
+  margin-block-start: var(--home-section-gap);
 }
 
 .album-card {
   padding: 1rem;
-  border: 3px solid #d1d5db;
+  border: 3px solid var(--color-border);
   border-radius: 0.75rem;
 }
 
@@ -67,8 +108,8 @@
   place-items: center;
   margin-bottom: 0.75rem;
   overflow: hidden;
-  background-color: #e5e7eb;
-  color: #4b5563;
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-secondary);
 }
 
 .album-card__cover img {
@@ -79,17 +120,17 @@
 }
 
 .album-card h3 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.25rem;
   font-size: 1.05rem;
 }
 
 .album-card__artist {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .album-card__price {
-  margin-top: 0.75rem;
+  margin: 0.25rem 0 0;
   font-weight: 700;
 }
 
@@ -99,9 +140,8 @@
   gap: 1rem;
   flex-wrap: wrap;
   padding: 1rem clamp(1rem, 3vw, 2rem);
-  border-bottom: 1px solid #d1d5dc;
-  background-color: #fff;
-  color: #222;
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
 .site-header__brand,
@@ -126,26 +166,83 @@
 }
 
 .site-header__search {
+  --search-icon-width: 44px;
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin: 0 0 0 clamp(1rem, 4vw, 3rem);
+  margin: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--color-text-secondary);
+}
+
+.site-header__search:focus-within {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
 .site-header__search input {
-  width: clamp(9rem, 18vw, 16rem);
+  width: clamp(13rem, 18vw, 16rem);
 }
 
 .site-header__search input,
 .site-header__search button,
+.site-header__user,
 .site-header__cart {
   padding: 0.6rem 0.75rem;
-  border: 1px solid #cfd5dc;
+  border: 1px solid var(--color-text-secondary);
   border-radius: 0.4rem;
-  background-color: #fff;
+  background-color: var(--color-background);
   color: inherit;
   font: inherit;
+}
+
+.site-header__search button,
+.site-header__user,
+.site-header__cart {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 44px;
+}
+
+.site-header__search :is(input, button) {
+  border: 0;
+  border-radius: 999px;
+  background-color: transparent;
+}
+
+.site-header__search input {
+  padding-inline: 0 0.5rem;
+  caret-color: var(--color-accent);
+}
+
+.site-header__search input:focus {
+  outline: none;
+}
+
+.site-header__search-hint {
+  position: absolute;
+  inset-inline: var(--search-icon-width) 0.5rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.site-header__search input:not(:placeholder-shown) + .site-header__search-hint {
+  display: none;
+}
+
+.site-header__search button {
+  flex: 0 0 var(--search-icon-width);
+  padding: 0;
+  order: -1;
+}
+
+.site-header__actions {
+  display: flex;
+  gap: 0.5rem;
 }
 
 .site-header__nav {
@@ -160,18 +257,9 @@
   cursor: pointer;
 }
 
-.site-header__nav a:hover,
 .site-header__brand:hover,
-.site-header__cart:hover,
 .site-header__search button:hover {
-  background-color: #f3f4f6;
-}
-
-.site-header a:focus-visible,
-.site-header button:focus-visible,
-.site-header input:focus-visible {
-  outline: 3px solid #6b7280;
-  outline-offset: 3px;
+  background-color: var(--color-surface-muted);
 }
 
 .hero {
@@ -180,19 +268,19 @@
   min-height: clamp(16rem, 32vw, 26rem);
   padding: clamp(2rem, 5vw, 4rem);
   border-radius: 0.75rem;
-  background-color: #222;
+  background-color: var(--color-text);
   background-image:
     linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.65) 0%,
-      rgba(0, 0, 0, 0.3) 50%,
-      rgba(0, 0, 0, 0.1) 100%
+      rgba(var(--color-shadow-rgb), 0.65) 0%,
+      rgba(var(--color-shadow-rgb), 0.3) 50%,
+      rgba(var(--color-shadow-rgb), 0.1) 100%
     ),
     url("https://png.pngtree.com/thumb_back/fw800/background/20251223/pngtree-vintage-vinyl-records-in-a-cluttered-music-store-with-warm-lighting-image_20789793.webp");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  color: #fff;
+  color: var(--color-background);
 }
 
 .hero h1 {
@@ -200,7 +288,7 @@
   margin: 0;
   color: inherit;
   font-size: clamp(2rem, 5vw, 3.5rem);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 6px rgba(var(--color-shadow-rgb), 0.45);
 }
 
 /* Sobre nosotros */
@@ -208,22 +296,22 @@
   display: flex;
   align-items: center;
   min-height: clamp(15rem, 26vw, 22rem);
-  margin: 3rem 0;
+  margin-block-start: var(--home-section-gap);
   padding: clamp(1.5rem, 5vw, 4rem);
   border-radius: 0.75rem;
-  background-color: #222;
+  background-color: var(--color-text);
   background-image:
     linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.72) 0%,
-      rgba(0, 0, 0, 0.45) 55%,
-      rgba(0, 0, 0, 0.2) 100%
+      rgba(var(--color-shadow-rgb), 0.72) 0%,
+      rgba(var(--color-shadow-rgb), 0.45) 55%,
+      rgba(var(--color-shadow-rgb), 0.2) 100%
     ),
     url("https://vinylclubbarcelona.com/wp-content/uploads/2024/02/banner_web_VCB_v1.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  color: #fff;
+  color: var(--color-background);
 }
 
 .home-page .hero,
@@ -237,13 +325,14 @@
 
 .about-section__content h2 {
   margin: 0 0 0.75rem;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 6px rgba(var(--color-shadow-rgb), 0.45);
 }
 
 .about-section__content p {
   margin: 0;
   line-height: 1.6;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 4px rgba(var(--color-shadow-rgb), 0.45);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
 }
 
 /* Footer */
@@ -251,11 +340,11 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem 2rem;
-  margin-top: 2rem;
-  padding: 1.25rem clamp(1rem, 3vw, 2rem);
-  border-top: 1px solid #d1d5dc;
-  background-color: #fff;
-  color: #222;
+  margin-block-start: var(--home-section-gap);
+  padding: 1.25rem clamp(1rem, 3vw, 2rem) 0;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
 .site-footer h2 {
@@ -280,8 +369,8 @@
 .site-footer > p:last-child {
   grid-column: 1 / -1;
   margin: 0;
-  padding-top: 0.7rem;
-  border-top: 1px solid #d1d5dc;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--color-border);
   font-size: 0.875rem;
 }
 
@@ -303,6 +392,34 @@
 @media (max-width: 520px) {
   .site-footer {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-page .site-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  .home-page .site-header__search {
+    grid-area: 1 / 2;
+    flex-wrap: nowrap;
+  }
+
+  .home-page .site-header__search input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .home-page .site-header__actions {
+    grid-area: 1 / 3;
+  }
+
+  .home-page .site-header__nav {
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin: 0;
   }
 }
 
@@ -347,6 +464,9 @@
   padding: 0.5rem;
   font: inherit;
   font-weight: normal;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-text-secondary);
 }
 
 .form-actions {
@@ -359,10 +479,35 @@
 dialog {
   width: min(92%, 30rem);
   padding: 1.25rem;
-  border: 1px solid #666;
+  border: 1px solid var(--color-text-secondary);
+  background-color: var(--color-background);
+  color: var(--color-text);
   overflow-wrap: anywhere;
 }
 
+/* Account and cart have a single close action directly inside the dialog. */
+dialog[open]:has(> [data-close]) {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-color: var(--color-border);
+  border-radius: 0.75rem;
+}
+
+dialog:has(> [data-close]) > :is(h2, p, ul) {
+  margin: 0;
+}
+
+dialog:has(> [data-close]) > ul {
+  padding-inline-start: 1.25rem;
+  line-height: 1.5;
+}
+
+dialog > [data-close] {
+  justify-self: end;
+  cursor: pointer;
+}
+
 dialog::backdrop {
-  background: #0008;
+  background: rgba(var(--color-shadow-rgb), 0.53);
 }

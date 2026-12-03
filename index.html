@@ -22,10 +22,18 @@
           id="site-search"
           name="search"
           type="search"
-          placeholder="Título o artista"
-          aria-label="Buscar álbum por título o artista"
+          placeholder=" "
+          aria-label="Buscar por álbum, artista o formato"
         >
-        <button type="button">Buscar</button>
+        <span class="site-header__search-hint" aria-hidden="true">Álbum, artista o formato</span>
+        <button type="button" aria-label="Buscar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6" />
+            <path d="m15 15 5 5" />
+          </svg>
+        </button>
       </form>
 
       <nav class="site-header__nav" aria-label="Navegación principal">
@@ -34,7 +42,18 @@
         <a href="#contacto">Contacto</a>
       </nav>
 
-      <button class="site-header__cart" id="cart-button" type="button">Carrito</button>
+      <div class="site-header__actions">
+        <button class="site-header__user" type="button" aria-label="Mi cuenta">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+        </button>
+
+        <button class="site-header__cart" id="cart-button" type="button">Carrito</button>
+      </div>
     </header>
 
     <main>
@@ -47,7 +66,7 @@
       <section class="best-sellers" aria-labelledby="best-sellers-title">
         <div class="best-sellers__header">
           <h2 id="best-sellers-title">Álbumes más vendidos</h2>
-          <a class="best-sellers__link" href="pages/albums.html">Ver álbumes &rarr;</a>
+          <a class="best-sellers__link" href="pages/albums.html">Ver álbumes</a>
         </div>
 
         <div id="best-sellers-grid" class="best-sellers-grid">

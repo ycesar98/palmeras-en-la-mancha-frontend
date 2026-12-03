@@ -1,6 +1,5 @@
 import { getAlbum, getAlbums } from './api.js'
 import { confirmAlbumDelete } from './album-form.js'
-import { refreshCartCount } from './header.js'
 import { detailUrl, escapeHtml, showStatus } from './ui.js'
 
 function renderCatalog(catalog) {
@@ -40,7 +39,6 @@ catalog.onclick = event => {
 
   confirmAlbumDelete(album, () => {
     renderCatalog(catalog)
-    refreshCartCount()
     showStatus('Álbum eliminado.')
     catalog.querySelector('a')?.focus()
   })
