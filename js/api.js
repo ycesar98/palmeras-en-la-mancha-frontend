@@ -1,38 +1,8 @@
+import { sampleAlbums } from './album-data.js'
+
 export const formats = ['Vinyl', 'CD', 'Digital']
 
-const storageKey = 'palmeras-catalog-demo'
-const sampleAlbums = [
-  {
-    id: 'sunroom',
-    title: 'The Sunroom',
-    artist: 'Iris & the Hour',
-    genre: 'Indie',
-    year: 2024,
-    artwork: 'sunroom',
-    prices: [2600, 1300, 900],
-    tracks: ['Open Curtains', 'Half Past Gold', 'The Sunroom'],
-  },
-  {
-    id: 'orchard',
-    title: 'Orchard Static',
-    artist: 'Thistle Radio',
-    genre: 'Indie',
-    year: 2022,
-    artwork: 'orchard',
-    prices: [2400, null, 800],
-    tracks: ['Orchard Static', 'Low Branches', 'Woodsmoke'],
-  },
-  {
-    id: 'atlas',
-    title: 'After Hours Atlas',
-    artist: 'Milo Traverse',
-    genre: 'Jazz',
-    year: 2023,
-    artwork: 'atlas',
-    prices: [2800, 1400, 1000],
-    tracks: ['Blue Coordinates', 'Night Bus', 'Daybreak Map'],
-  },
-]
+const storageKey = 'palmeras-catalog-demo-v2'
 
 let state = { albums: sampleAlbums, cart: [] }
 

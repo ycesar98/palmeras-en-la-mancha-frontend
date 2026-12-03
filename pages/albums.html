@@ -9,14 +9,16 @@
   <script type="module" src="../js/albums.js"></script>
 </head>
 <body>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header"></header>
 
-  <main class="shell">
+  <main class="shell catalog-content">
     <h1>Catálogo de álbumes</h1>
     <p id="status" role="status"></p>
     <div id="catalog"></div>
+    <nav class="catalog-pagination" aria-label="Páginas del catálogo" hidden></nav>
   </main>
 
+  <footer class="site-footer" id="contacto"></footer>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 </body>
 </html>
