@@ -11,12 +11,12 @@
 <body>
   <header class="site-header"></header>
 
-  <main class="shell">
+  <main class="shell album-view album-edit">
     <h1>Editar álbum</h1>
     <p id="status" role="status"></p>
 
-    <form id="album-form" hidden>
-      <label>Título
+    <form class="album-edit__form" id="album-form" hidden>
+      <label class="album-edit__wide">Título
         <input name="title" maxlength="120" required>
       </label>
 
@@ -32,15 +32,24 @@
         <input name="year" type="number" min="1" max="9999" step="1" required>
       </label>
 
-      <label>Canciones (un título por línea)
+      <label class="album-edit__wide">URL de la portada (opcional)
+        <input type="url" name="cover_url" maxlength="2048" pattern="https?://.+" placeholder="https://…">
+      </label>
+
+      <fieldset class="album-edit__wide price-fields">
+        <legend>Precios por formato</legend>
+        <p>Introduce al menos un precio en euros. Deja vacíos los formatos no disponibles.</p>
+        <div id="format-prices"></div>
+      </fieldset>
+      <label class="album-edit__wide">Canciones (un título por línea)
         <textarea name="tracks" rows="5"></textarea>
       </label>
 
-      <p id="form-error" role="alert"></p>
+      <p class="album-edit__wide" id="form-error" role="alert"></p>
 
-      <div class="form-actions">
-        <a id="cancel-edit" href="./albums.html">Cancelar</a>
-        <button type="submit">Guardar cambios</button>
+      <div class="form-actions album-edit__wide">
+        <a class="album-action album-action--secondary" id="cancel-edit" href="./albums.html">Cancelar</a>
+        <button class="album-action" type="submit">Guardar cambios</button>
       </div>
     </form>
   </main>

@@ -1,71 +1,92 @@
-import { sampleAlbums } from './album-data.js'
+import { changeState, getState, refreshState } from './demo-storage.js'
 
 export const formats = ['Vinyl', 'CD', 'Digital']
 
-const storageKey = 'palmeras-catalog-demo-v2'
+// Prices are stored in cents, in the same order as formats.
+export function getFormatPrice(prices, index) {
+  if (!Number.isInteger(index) || index < 0 || index >= formats.length) return null
+  const cents = prices?.[index]
+  return Number.isSafeInteger(cents) && cents >= 0 ? cents : null
+}
 
-let state = { albums: sampleAlbums, cart: [] }
+export function cheapestFormatIndex(prices) {
+  let cheapestIndex = -1
+  let lowestPrice = Infinity
 
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey))
-  if (Array.isArray(saved?.albums) && Array.isArray(saved?.cart)) {
-    state = saved
+  for (const index of formats.keys()) {
+    const cents = getFormatPrice(prices, index)
+    if (cents !== null && cents < lowestPrice) {
+      lowestPrice = cents
+      cheapestIndex = index
+    }
   }
-} catch {
-  // Start with the sample catalog if saved data cannot be read.
+
+  return cheapestIndex
 }
 
-function save(nextState) {
-  localStorage.setItem(storageKey, JSON.stringify(nextState))
-  state = nextState
-}
+export const formatLabels = { Vinyl: 'Vinilo', CD: 'CD', Digital: 'Digital' }
 
 export function getAlbums() {
-  return state.albums
+  return getState().albums
 }
 
 export function getAlbum(id) {
-  return state.albums.find(album => album.id === id)
+  return getAlbums().find(album => album.id === id)
 }
 
-export function getCart() {
-  return state.cart
+export async function getCart() {
+  await refreshState()
+  return getState().cart
+}
+
+export function createAlbum(fields) {
+  return changeState(state => {
+    const album = { ...fields, id: crypto.randomUUID() }
+    state.albums.unshift(album)
+    return album
+  })
 }
 
 export function updateAlbum(id, changes) {
-  if (!getAlbum(id)) throw new Error('Album unavailable.')
-
-  save({
-    ...state,
-    albums: state.albums.map(album =>
-      album.id === id ? { ...album, ...changes } : album
-    ),
+  return changeState(state => {
+    const index = state.albums.findIndex(album => album.id === id)
+    if (index === -1) throw new Error('Album unavailable.')
+    state.albums[index] = { ...state.albums[index], ...changes }
+    if (changes.prices) {
+      state.cart = state.cart.filter(item =>
+        item.albumId !== id || getFormatPrice(changes.prices, item.formatIndex) !== null
+      )
+    }
   })
 }
 
 export function deleteAlbum(id) {
-  if (!getAlbum(id)) throw new Error('Album unavailable.')
-
-  save({
-    albums: state.albums.filter(album => album.id !== id),
-    cart: state.cart.filter(item => item.albumId !== id),
+  return changeState(state => {
+    const index = state.albums.findIndex(album => album.id === id)
+    if (index === -1) throw new Error('Album unavailable.')
+    state.albums.splice(index, 1)
+    state.cart = state.cart.filter(item => item.albumId !== id)
   })
 }
 
 export function addCartItem(albumId, formatIndex) {
-  const album = getAlbum(albumId)
-  if (album?.prices[formatIndex] == null) {
-    throw new Error('Choose an available format.')
-  }
+  return changeState(state => {
+    const album = state.albums.find(album => album.id === albumId)
+    if (getFormatPrice(album?.prices, formatIndex) === null) {
+      throw new Error('Choose an available format.')
+    }
+    const item = state.cart.find(item =>
+      item.albumId === albumId && item.formatIndex === formatIndex
+    )
+    if (item) item.quantity += 1
+    else state.cart.push({ albumId, formatIndex, quantity: 1 })
+  })
+}
 
-  const matches = item =>
-    item.albumId === albumId && item.formatIndex === formatIndex
-
-  const cart = state.cart.some(matches)
-    ? state.cart.map(item =>
-        matches(item) ? { ...item, quantity: item.quantity + 1 } : item
-      )
-    : [...state.cart, { albumId, formatIndex, quantity: 1 }]
-
-  save({ ...state, cart })
+export function removeCartItem(albumId, formatIndex) {
+  return changeState(state => {
+    state.cart = state.cart.filter(item =>
+      item.albumId !== albumId || item.formatIndex !== formatIndex
+    )
+  })
 }

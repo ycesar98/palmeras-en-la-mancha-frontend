@@ -6,6 +6,7 @@
     <title>Palmeras en la Mancha Records</title>
     <link rel="stylesheet" href="css/styles.css">
     <script type="module" src="js/header.js"></script>
+    <script type="module" src="js/home.js"></script>
   </head>
 
   <body class="home-page">
@@ -24,55 +25,7 @@
           <a class="best-sellers__link" href="pages/albums.html">Ver álbumes</a>
         </div>
 
-        <div id="best-sellers-grid" class="best-sellers-grid">
-          <article class="album-card">
-            <div class="album-card__cover">
-              <img
-                src="https://en.wikipedia.org/wiki/Special:FilePath/Michael_Jackson_-_Thriller.png"
-                alt="Portada de Thriller, de Michael Jackson"
-              >
-            </div>
-            <h3>Thriller</h3>
-            <p class="album-card__artist">Michael Jackson</p>
-            <p class="album-card__price">Desde 9,99 €</p>
-          </article>
-
-          <article class="album-card">
-            <div class="album-card__cover">
-              <img
-                src="https://en.wikipedia.org/wiki/Special:FilePath/Taylor_Swift_-_1989.png"
-                alt="Portada de 1989, de Taylor Swift"
-              >
-            </div>
-            <h3>1989</h3>
-            <p class="album-card__artist">Taylor Swift</p>
-            <p class="album-card__price">Desde 10,99 €</p>
-          </article>
-
-          <article class="album-card">
-            <div class="album-card__cover">
-              <img
-                src="https://en.wikipedia.org/wiki/Special:FilePath/Dua_Lipa_-_Future_Nostalgia_(Official_Album_Cover).png"
-                alt="Portada de Future Nostalgia, de Dua Lipa"
-              >
-            </div>
-            <h3>Future Nostalgia</h3>
-            <p class="album-card__artist">Dua Lipa</p>
-            <p class="album-card__price">Desde 10,99 €</p>
-          </article>
-
-          <article class="album-card">
-            <div class="album-card__cover">
-              <img
-                src="https://en.wikipedia.org/wiki/Special:FilePath/NirvanaNevermindalbumcover.jpg"
-                alt="Portada de Nevermind, de Nirvana"
-              >
-            </div>
-            <h3>Nevermind</h3>
-            <p class="album-card__artist">Nirvana</p>
-            <p class="album-card__price">Desde 9,99 €</p>
-          </article>
-        </div>
+        <div id="best-sellers-grid" class="album-grid"></div>
       </section>
 
       <section class="about-section" aria-labelledby="about-title">
@@ -84,6 +37,7 @@
             tan especial como escucharla: desde clásicos que nunca pasan de
             moda hasta álbumes que quizá aún no conocías.
           </p>
+          <a class="api-doc-link" href="pages/api-docs.html">Documentación de la API</a>
         </div>
       </section>
     </main>

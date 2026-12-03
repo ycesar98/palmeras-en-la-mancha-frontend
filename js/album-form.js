@@ -1,4 +1,4 @@
-import { deleteAlbum } from './api.js'
+import { deleteAlbum, formatLabels, formats, getFormatPrice } from './api.js'
 import { escapeHtml, openDialog } from './ui.js'
 
 export function confirmAlbumDelete(album, onDelete) {
@@ -13,11 +13,11 @@ export function confirmAlbumDelete(album, onDelete) {
     </form>
   `)
 
-  dialog.querySelector('form').onsubmit = event => {
+  dialog.querySelector('form').onsubmit = async event => {
     event.preventDefault()
 
     try {
-      deleteAlbum(album.id)
+      await deleteAlbum(album.id)
     } catch {
       dialog.querySelector('[data-error]').textContent = 'No se pudo eliminar el álbum.'
       return
@@ -29,35 +29,48 @@ export function confirmAlbumDelete(album, onDelete) {
 }
 
 export function fillAlbumForm(form, album) {
-  for (const field of ['title', 'artist', 'genre', 'year']) {
-    form.elements.namedItem(field).value = album[field]
+  for (const field of ['title', 'artist', 'genre', 'year', 'cover_url']) {
+    form.elements.namedItem(field).value = album?.[field] ?? ''
   }
+  form.elements.tracks.value = album?.tracks.join('\n') ?? ''
 
-  form.elements.namedItem('tracks').value = album.tracks.join('\n')
+  const container = form.querySelector('#format-prices')
+  formats.forEach((format, index) => {
+    const label = document.createElement('label')
+    label.textContent = formatLabels[format]
+    const input = document.createElement('input')
+    input.type = 'number'
+    input.name = format
+    input.min = '0'
+    input.max = '99999999.99'
+    input.step = '0.01'
+    const cents = getFormatPrice(album?.prices, index)
+    if (cents !== null) input.value = (cents / 100).toFixed(2)
+    label.append(input)
+    container.append(label)
+  })
 }
 
-export function readAlbumChanges(form, album) {
-  const fields = new FormData(form)
-  const changes = {}
-
+export function readAlbumForm(form) {
+  const values = new FormData(form)
+  const album = {}
   for (const field of ['title', 'artist', 'genre']) {
-    const value = fields.get(field).trim()
-
-    if (!value) {
+    album[field] = values.get(field).trim()
+    if (!album[field]) {
       form.elements.namedItem(field).focus()
       throw new Error('Escribe el título, el artista y el género.')
     }
-
-    if (value !== album[field]) changes[field] = value
   }
-
-  const year = Number(fields.get('year'))
-  if (year !== album.year) changes.year = year
-
-  const tracks = fields.get('tracks').split('\n').map(track => track.trim()).filter(Boolean)
-  if (JSON.stringify(tracks) !== JSON.stringify(album.tracks)) {
-    changes.tracks = tracks
+  album.year = Number(values.get('year'))
+  album.cover_url = values.get('cover_url').trim()
+  album.tracks = values.get('tracks').split('\n').map(track => track.trim()).filter(Boolean)
+  album.prices = formats.map(format => {
+    const value = values.get(format)
+    return value === '' ? null : Math.round(Number(value) * 100)
+  })
+  if (album.prices.every(price => price === null)) {
+    form.elements.namedItem(formats[0]).focus()
+    throw new Error('Introduce el precio de al menos un formato.')
   }
-
-  return changes
+  return album
 }

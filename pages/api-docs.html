@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentación de la API · Palmeras en la Mancha Records</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="module" src="../js/header.js"></script>
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="shell api-docs">
+    <h1>API del catálogo</h1>
+    <p>La API de FastAPI gestiona álbumes, artistas, géneros y formatos. El cliente de demostración guarda los cambios en este navegador. Esta referencia describe la versión <code>6e6a5f8</code> del servidor.</p>
+    <a class="album-action" href="http://127.0.0.1:8000/docs">Abrir Swagger local</a>
+    <p>Swagger requiere que el backend esté arrancado en el puerto 8000.</p>
+
+    <h2>Modelo de datos</h2>
+    <p>Cada álbum pertenece a un artista y a un género. Ambos pueden agrupar varios álbumes. Un álbum puede tener varios formatos, y cada formato puede aparecer en varios álbumes. La relación <code>album_formats</code> guarda el precio de cada edición. Las canciones se envían en orden dentro de <code>songs</code>.</p>
+
+    <h2>Consultar el catálogo</h2>
+    <p><code>GET /albums</code> devuelve <code>items</code>, <code>total</code>, <code>skip</code> y <code>limit</code>. Cada elemento incluye el artista, el género, los formatos con sus precios y <code>min_price</code>. Este último es texto con dos decimales, o <code>null</code> si faltan precios.</p>
+    <ul>
+      <li><code>q</code> busca por título, artista, género o formato.</li>
+      <li><code>artist_id</code>, <code>genre_id</code> y <code>format_id</code> aceptan identificadores positivos y se pueden combinar.</li>
+      <li><code>skip</code> indica cuántos registros omitir. Empieza en 0. <code>limit</code> admite entre 1 y 100 y vale 16 por defecto.</li>
+    </ul>
+    <p>Ejemplo de petición y respuesta cuando ningún álbum coincide:</p>
+    <pre><code>GET /albums?q=ejemplo&amp;format_id=2&amp;skip=0&amp;limit=16
+
+{"items": [], "total": 0, "skip": 0, "limit": 16}</code></pre>
+
+    <h2>Crear y modificar álbumes</h2>
+    <p><code>POST /albums</code> recibe los datos del álbum y devuelve la ficha creada con su identificador y las relaciones anidadas (201). En este ejemplo, los identificadores de artista, género y formato deben existir en la base de datos.</p>
+    <pre><code>{
+  "title": "Surcos de la Mancha",
+  "artist_id": 1,
+  "genre_id": 2,
+  "release_year": 1994,
+  "songs": ["Cara A", "Cara B"],
+  "formats": [{"format_id": 1, "price": "15.00"}]
+}</code></pre>
+    <ul>
+      <li><code>GET /albums/{id}</code> devuelve la ficha completa con <code>artist</code>, <code>genre</code> y <code>formats</code>.</li>
+      <li><code>PATCH /albums/{id}</code> modifica los campos enviados y devuelve la ficha. Ejemplo: <code>{"title":"Surcos"}</code>.</li>
+      <li><code>PUT /albums/{id}/formats</code> reemplaza las ediciones y devuelve la ficha. Ejemplo: <code>{"formats":[{"format_id":1,"price":"16.50"}]}</code>.</li>
+      <li><code>DELETE /albums/{id}</code> elimina el álbum y responde con 204, sin cuerpo.</li>
+      <li><code>GET /albums/genre/{genre_id}</code> lista álbumes de un género. Admite <code>skip</code> y <code>limit</code> y devuelve <code>items</code>, <code>skip</code> y <code>limit</code>.</li>
+    </ul>
+
+    <h2>Artistas, géneros y formatos</h2>
+    <p><code>/artists</code>, <code>/genres</code> y <code>/formats</code> admiten GET para listar y POST para crear. Las rutas con identificador admiten GET y DELETE. Para modificar un artista o género se usa PATCH. Para un formato se usa PUT. Swagger detalla los esquemas de cada recurso.</p>
+    <p>Una ficha inexistente produce 404. Un precio negativo o un identificador con tipo incorrecto produce 422. La interfaz podrá usar estas respuestas al conectar el servidor.</p>
+  </main>
+  <footer class="site-footer" id="contacto"></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
