@@ -11,9 +11,9 @@
   <header class="site-header"></header>
   <main class="shell api-docs">
     <h1>API del catálogo</h1>
-    <p>La API de FastAPI gestiona álbumes, artistas, géneros y formatos. El cliente de demostración guarda los cambios en este navegador. Esta referencia describe la versión <code>6e6a5f8</code> del servidor.</p>
-    <a class="album-action" href="http://127.0.0.1:8000/docs">Abrir Swagger local</a>
-    <p>Swagger requiere que el backend esté arrancado en el puerto 8000.</p>
+    <p>La API de FastAPI gestiona álbumes, artistas, géneros y formatos. La web consulta y modifica el catálogo en el servidor. El carrito se guarda en este navegador.</p>
+    <a class="album-action" id="swagger-link" href="http://127.0.0.1:8000/docs">Abrir Swagger</a>
+    <p>Swagger permite inspeccionar las peticiones y probar las rutas del servidor.</p>
 
     <h2>Modelo de datos</h2>
     <p>Cada álbum pertenece a un artista y a un género. Ambos pueden agrupar varios álbumes. Un álbum puede tener varios formatos, y cada formato puede aparecer en varios álbumes. La relación <code>album_formats</code> guarda el precio de cada edición. Las canciones se envían en orden dentro de <code>songs</code>.</p>
@@ -50,7 +50,7 @@
 
     <h2>Artistas, géneros y formatos</h2>
     <p><code>/artists</code>, <code>/genres</code> y <code>/formats</code> admiten GET para listar y POST para crear. Las rutas con identificador admiten GET y DELETE. Para modificar un artista o género se usa PATCH. Para un formato se usa PUT. Swagger detalla los esquemas de cada recurso.</p>
-    <p>Una ficha inexistente produce 404. Un precio negativo o un identificador con tipo incorrecto produce 422. La interfaz podrá usar estas respuestas al conectar el servidor.</p>
+    <p>Una ficha inexistente produce 404. Un precio negativo o un identificador con tipo incorrecto produce 422.</p>
   </main>
   <footer class="site-footer" id="contacto"></footer>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>

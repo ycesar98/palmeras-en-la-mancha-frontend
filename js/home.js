@@ -1,12 +1,16 @@
-import { getAlbum } from './api.js'
-import { albumCard } from './ui.js'
+import { albumSource, isDemo } from './album-source.js'
+import { albumCard, catalogPageUrl } from './ui.js'
 
-const featuredAlbumIds = ['1', '2', '3', '4']
 const grid = document.querySelector('#best-sellers-grid')
-const albums = featuredAlbumIds.map(getAlbum).filter(Boolean)
-
-if (albums.length) {
+document.querySelector('.best-sellers__link').href = catalogPageUrl()
+const status = document.querySelector('#featured-status')
+status.textContent = 'Cargando álbumes…'
+try {
+  const albums = isDemo
+    ? albumSource.getAlbums().slice(0, 4)
+    : (await albumSource.listAlbums({ limit: 4 })).items
   grid.innerHTML = albums.map(album => albumCard(album)).join('')
-} else {
-  grid.closest('.best-sellers').hidden = true
+  status.textContent = albums.length ? '' : 'El catálogo está vacío.'
+} catch {
+  status.textContent = 'No se pudieron cargar los álbumes destacados.'
 }

@@ -126,8 +126,7 @@ dialog > [data-close]:is(:hover, :focus-visible),
 }
 
 .album-card h3,
-.album-card__link h2,
-.album-card__title {
+.album-card__link h2 {
   margin: 0 0 0.25rem;
   font-size: 1.05rem;
 }
@@ -472,6 +471,17 @@ dialog > [data-close]:is(:hover, :focus-visible),
 .album-card__meta {
   margin: 0.25rem 0 0;
   color: var(--color-text-secondary);
+}
+
+#catalog .album-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.5rem;
+}
+
+.album-card__year {
+  display: inline-flex;
+  gap: 0.5rem;
 }
 
 .album-card__actions {
@@ -824,3 +834,7 @@ dialog::backdrop {
 .api-docs { max-width: 54rem; line-height: 1.6; }
 .api-docs pre { padding: 1rem; overflow-x: auto; background: var(--color-surface-muted); }
 #cart-feedback:empty, dialog [role="alert"]:empty { display: none; }
+
+#featured-status:empty {
+  display: none;
+}

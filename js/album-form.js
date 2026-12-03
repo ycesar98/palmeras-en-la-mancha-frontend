@@ -1,4 +1,6 @@
-import { deleteAlbum, formatLabels, formats } from './api.js'
+import { forgetAlbum } from './cart.js'
+import { albumSource } from './album-source.js'
+import { formatLabels, formats } from './prices.js'
 import { escapeHtml, openDialog } from './ui.js'
 
 export function confirmAlbumDelete(album, onDelete) {
@@ -21,7 +23,7 @@ export function confirmAlbumDelete(album, onDelete) {
     submit.disabled = true
 
     try {
-      await deleteAlbum(album.id)
+      await albumSource.deleteAlbum(album.id)
     } catch {
       submit.disabled = false
       dialog.querySelector('[data-error]').textContent = 'No se pudo eliminar el álbum.'
@@ -29,7 +31,12 @@ export function confirmAlbumDelete(album, onDelete) {
     }
 
     dialog.close()
-    onDelete()
+    await onDelete()
+    try {
+      await forgetAlbum(album.id)
+    } catch {
+      document.querySelector('#status').textContent = 'Álbum eliminado. No se pudo actualizar el carrito local.'
+    }
   }
 }
 
@@ -78,9 +85,5 @@ export function readAlbumForm(form, includePrices) {
     const value = values.get(format)
     return value === '' ? null : Math.round(Number(value) * 100)
   })
-  if (album.prices.every(price => price === null)) {
-    form.elements.namedItem(formats[0]).focus()
-    throw new Error('Introduce el precio de al menos un formato.')
-  }
   return album
 }

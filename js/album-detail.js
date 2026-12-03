@@ -1,20 +1,27 @@
-import { addCartItem, cheapestFormatIndex, formats, getAlbum, getAlbums, getFormatPrice } from './api.js'
+import { albumSource, recommendationsFor } from './album-source.js'
+import { addCartItem } from './cart.js'
+import { cheapestFormatIndex, formatLabels, formats, getFormatPrice } from './prices.js'
 import { albumCard, catalogPageUrl, editUrl, formatPrice, showStatus } from './ui.js'
 
 const params = new URLSearchParams(location.search)
-const albumId = params.get('id')
-const album = getAlbum(albumId)
 const page = params.get('page')
-
 document.querySelector('#back-to-catalog').href = catalogPageUrl(page)
 
-if (!album) {
-  showStatus('Álbum no disponible.')
-} else {
+showStatus('Cargando álbum…')
+try {
+  const album = await albumSource.getAlbum(params.get('id'))
+  showStatus(album ? '' : 'Álbum no disponible.')
+  if (album) renderAlbum(album)
+} catch {
+  showStatus('No se pudo cargar el álbum. Comprueba la conexión con el servidor.')
+}
+
+function renderAlbum(album) {
   document.querySelector('#album-title').textContent = album.title
   document.querySelector('#album-artist').textContent = album.artist
-  document.querySelector('#album-meta').textContent = `${album.genre} · ${album.year}`
-  document.querySelector('#edit-album').href = editUrl(album.id, page)
+  document.querySelector('#album-meta').textContent = [album.genre, album.year].filter(Boolean).join(' · ')
+  const editLink = document.querySelector('#edit-album')
+  editLink.href = editUrl(album.id, page)
 
   if (album.cover_url) {
     const cover = document.querySelector('#album-cover')
@@ -22,7 +29,7 @@ if (!album) {
     cover.hidden = false
   }
 
-  showFormatPrices(album.prices)
+  showFormatPrices(album)
   showRecommendations(album, page)
 
   if (album.tracks.length > 0) {
@@ -46,22 +53,24 @@ if (!album) {
   }
 }
 
-function showRecommendations(album, page) {
-  const recommendations = getAlbums()
-    .filter(other => other.id !== album.id &&
-      other.genre.localeCompare(album.genre, 'es', { sensitivity: 'accent' }) === 0)
-    .slice(0, 4)
-
+async function showRecommendations(album, page) {
   const grid = document.querySelector('#recommended-albums')
+  document.querySelector('#recommendations').hidden = false
+  let recommendations
+  try {
+    recommendations = await recommendationsFor(album)
+  } catch {
+    grid.textContent = 'No se pudieron cargar las recomendaciones.'
+    return
+  }
   if (recommendations.length) {
     grid.innerHTML = recommendations.map(other => albumCard(other, page)).join('')
   } else {
     grid.textContent = 'Todavía no hay otros álbumes de este género.'
   }
-  document.querySelector('#recommendations').hidden = false
 }
 
-function showFormatPrices(prices) {
+function showFormatPrices({ id, prices }) {
   const selector = document.querySelector('#album-formats')
   const price = document.querySelector('#album-price')
   const cheapestIndex = cheapestFormatIndex(prices)
@@ -71,7 +80,7 @@ function showFormatPrices(prices) {
   addButton.onclick = async () => {
     const selected = selector.querySelector('input:checked')
     try {
-      await addCartItem(album.id, formats.indexOf(selected?.value))
+      await addCartItem(id, formats.indexOf(selected?.value))
       feedback.textContent = 'Añadido al carrito.'
     } catch {
       feedback.textContent = 'No se pudo añadir al carrito.'

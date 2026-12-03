@@ -1,9 +1,17 @@
-import { formatLabels, formats, getAlbums, getCart, getFormatPrice, removeCartItem } from './api.js'
+import { formatLabels, formats } from './prices.js'
+import { apiOrigin } from './backend-api.js'
+import { isDemo } from './album-source.js'
+import { getCartItems, removeCartItem } from './cart.js'
 import { escapeHtml, formatPrice, openDialog } from './ui.js'
 
 const homeUrl = new URL('../index.html', import.meta.url)
 const catalogUrl = new URL('../pages/albums.html', import.meta.url)
 const logoUrl = new URL('../Logotipo retro Palmeras en la Mancha.png', import.meta.url)
+
+if (isDemo) {
+  catalogUrl.searchParams.set('source', 'demo')
+  homeUrl.searchParams.set('source', 'demo')
+}
 
 document.querySelector('.site-header').innerHTML = `
   <a class="site-header__brand" href="${homeUrl}" aria-label="Ir a Inicio">
@@ -14,6 +22,7 @@ document.querySelector('.site-header').innerHTML = `
   </a>
 
   <form class="site-header__search" role="search" action="${catalogUrl}" method="get">
+    ${isDemo ? '<input type="hidden" name="source" value="demo">' : ''}
     <input
       id="site-search"
       name="q"
@@ -100,18 +109,13 @@ userButton.addEventListener('click', () => {
 })
 
 async function openCart() {
-  let cart
+  let items
   try {
-    cart = await getCart()
+    items = await getCartItems()
   } catch {
     openDialog('Tu carrito', '<p>No se pudo cargar el carrito.</p><button type="button" data-close>Cerrar</button>')
     return
   }
-  const albums = getAlbums()
-  const items = cart
-    .map(item => ({ ...item, album: albums.find(album => album.id === item.albumId) }))
-    .filter(item => getFormatPrice(item.album?.prices, item.formatIndex) !== null)
-
   const total = items.reduce((sum, item) =>
     sum + item.album.prices[item.formatIndex] * item.quantity, 0
   )
@@ -145,3 +149,6 @@ async function openCart() {
     }
   })
 }
+
+const docsLink = document.querySelector('#swagger-link')
+if (docsLink) docsLink.href = apiOrigin + '/docs'

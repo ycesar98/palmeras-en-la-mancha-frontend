@@ -1,4 +1,4 @@
-import { cheapestFormatIndex } from './api.js'
+import { cheapestFormatIndex } from './prices.js'
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 
@@ -12,7 +12,7 @@ const currency = new Intl.NumberFormat('es-ES', { style: 'currency', currency: '
 function albumPageUrl(filename, id, page) {
   const url = new URL(filename, pageRoot)
   const params = new URLSearchParams(location.search)
-  for (const key of ['q', 'artist', 'genre', 'format']) {
+  for (const key of ['source', 'q', 'artist', 'genre', 'format']) {
     const value = params.get(key)
     if (value) url.searchParams.set(key, value)
   }
@@ -59,6 +59,17 @@ export function albumCard(album, page) {
   `
 }
 
+export function catalogAlbumMeta(genre, year) {
+  return `
+    <p class="album-card__meta">
+      <span>${escapeHtml(genre)}</span>
+      ${year == null ? '' : `
+        <span class="album-card__year"><span aria-hidden="true">|</span> ${escapeHtml(year)}</span>
+      `}
+    </p>
+  `
+}
+
 export function showStatus(message) {
   document.querySelector('#status').textContent = message
 }
@@ -69,4 +80,28 @@ export function openDialog(title, body) {
   dialog.querySelector('[data-close]').onclick = () => dialog.close()
   if (!dialog.open) dialog.showModal()
   return dialog
+}
+
+export function catalogCard(album, page) {
+  const minPrice = minimumPrice(album.prices)
+
+  return `
+  <article class="album-card">
+    <a class="album-card__link" href="${detailUrl(album.id, page)}">
+      <div class="album-card__cover">
+        ${album.cover_url ? `<img src="${escapeHtml(album.cover_url)}" alt="" loading="lazy">` : 'Sin portada'}
+      </div>
+      <h2>${escapeHtml(album.title)}</h2>
+    </a>
+    <p class="album-card__artist">${escapeHtml(album.artist)}</p>
+    ${catalogAlbumMeta(album.genre, album.year)}
+    ${minPrice ? `<p class="album-card__price">Desde ${minPrice}</p>` : ''}
+    <div class="form-actions album-card__actions">
+      <a href="${editUrl(album.id, page)}"
+        aria-label="Editar ${escapeHtml(album.title)}">Editar</a>
+      <button type="button" data-delete="${escapeHtml(album.id)}"
+        aria-label="Eliminar ${escapeHtml(album.title)}">Eliminar</button>
+    </div>
+  </article>
+  `
 }

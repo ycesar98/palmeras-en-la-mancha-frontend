@@ -1,6 +1,6 @@
 import { formatLabels, formats, getAlbum, getAlbums, getFormatPrice } from './api.js'
 import { confirmAlbumDelete } from './album-form.js'
-import { catalogPageUrl, detailUrl, editUrl, escapeHtml, minimumPrice, showStatus } from './ui.js'
+import { catalogCard, catalogPageUrl, editUrl, escapeHtml, showStatus } from './ui.js'
 
 const catalog = document.querySelector('#catalog')
 const pagination = document.querySelector('.catalog-pagination')
@@ -93,29 +93,7 @@ function renderCatalog() {
   }).join('')
 
   catalog.innerHTML = albums.length
-    ? albums.map(album => {
-        const minPrice = minimumPrice(album.prices)
-
-        return `
-        <article class="album-card">
-          <a class="album-card__link" href="${detailUrl(album.id, page)}">
-            <div class="album-card__cover">
-              ${album.cover_url ? `<img src="${escapeHtml(album.cover_url)}" alt="" loading="lazy">` : 'Sin portada'}
-            </div>
-            <h2>${escapeHtml(album.title)}</h2>
-          </a>
-          <p class="album-card__artist">${escapeHtml(album.artist)}</p>
-          <p class="album-card__meta">${escapeHtml(album.genre)} · ${escapeHtml(album.year)}</p>
-          ${minPrice ? `<p class="album-card__price">Desde ${minPrice}</p>` : ''}
-          <div class="form-actions album-card__actions">
-            <a href="${editUrl(album.id, page)}"
-              aria-label="Editar ${escapeHtml(album.title)}">Editar</a>
-            <button type="button" data-delete="${escapeHtml(album.id)}"
-              aria-label="Eliminar ${escapeHtml(album.title)}">Eliminar</button>
-          </div>
-        </article>
-        `
-      }).join('')
+    ? albums.map(album => catalogCard(album, page)).join('')
     : getAlbums().length ? '<p>No hay álbumes que coincidan con la búsqueda.</p>' : '<p>El catálogo está vacío.</p>'
 }
 
