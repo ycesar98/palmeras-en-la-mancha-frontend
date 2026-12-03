@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar álbum · Palmeras en la Mancha Records</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="module" src="../js/header.js"></script>
+  <script type="module" src="../js/album-edit.js"></script>
+</head>
+<body>
+  <header class="site-header"></header>
+
+  <main class="shell album-view album-edit">
+    <h1>Editar álbum</h1>
+    <p id="status" role="status"></p>
+
+    <form class="album-edit__form" id="album-form" hidden>
+      <label class="album-edit__wide">Título
+        <input name="title" maxlength="120" required>
+      </label>
+
+      <label>Artista
+        <input name="artist" maxlength="120" required>
+      </label>
+
+      <label>Género
+        <input name="genre" maxlength="80" required>
+      </label>
+
+      <label>Año de publicación
+        <input name="year" type="number" min="1" max="9999" step="1" required>
+      </label>
+
+      <label class="album-edit__wide">URL de la portada (opcional)
+        <input type="url" name="cover_url" maxlength="2048" pattern="https?://.+" placeholder="https://…">
+      </label>
+
+      <fieldset class="album-edit__wide price-fields" id="album-prices" hidden disabled>
+        <legend>Precios por formato (opcional)</legend>
+        <p>Indica el precio en euros de cada formato disponible. Puedes dejar todos los campos vacíos.</p>
+        <div id="format-prices"></div>
+      </fieldset>
+      <label class="album-edit__wide">Canciones (un título por línea)
+        <textarea name="tracks" rows="5"></textarea>
+      </label>
+
+      <p class="album-edit__wide" id="form-error" role="alert"></p>
+
+      <div class="form-actions album-edit__wide">
+        <a class="album-action album-action--secondary" id="cancel-edit" href="./albums.html">Cancelar</a>
+        <button class="album-action" type="submit">Guardar cambios</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer" id="contacto"></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
