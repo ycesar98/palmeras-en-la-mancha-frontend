@@ -1,12 +1,11 @@
 import { getAlbum, getAlbums } from './api.js'
 import { confirmAlbumDelete } from './album-form.js'
-import { detailUrl, escapeHtml, showStatus } from './ui.js'
+import { detailUrl, editUrl, escapeHtml, minimumPrice, showStatus } from './ui.js'
 
 const catalog = document.querySelector('#catalog')
 const pagination = document.querySelector('.catalog-pagination')
 const params = new URLSearchParams(location.search)
 const pageSize = 16
-const currency = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' })
 
 function renderCatalog() {
   const allAlbums = getAlbums()
@@ -32,12 +31,11 @@ function renderCatalog() {
 
   catalog.innerHTML = albums.length
     ? albums.map(album => {
-        const prices = album.prices.filter(Number.isFinite)
-        const minPrice = prices.length ? currency.format(Math.min(...prices) / 100) : null
+        const minPrice = minimumPrice(album.prices)
 
         return `
         <article class="album-card">
-          <a class="album-card__link" href="${detailUrl(album.id)}">
+          <a class="album-card__link" href="${detailUrl(album.id, page)}">
             <div class="album-card__cover">
               <img src="${escapeHtml(album.cover_url)}" alt="" loading="lazy">
             </div>
@@ -47,7 +45,7 @@ function renderCatalog() {
           <p class="album-card__meta">${escapeHtml(album.genre)} · ${escapeHtml(album.year)}</p>
           ${minPrice ? `<p class="album-card__price">Desde ${minPrice}</p>` : ''}
           <div class="form-actions album-card__actions">
-            <a href="./album-edit.html?${new URLSearchParams({ id: album.id })}"
+            <a href="${editUrl(album.id, page)}"
               aria-label="Editar ${escapeHtml(album.title)}">Editar</a>
             <button type="button" data-delete="${escapeHtml(album.id)}"
               aria-label="Eliminar ${escapeHtml(album.title)}">Eliminar</button>

@@ -2,7 +2,8 @@ import { getAlbum, updateAlbum } from './api.js'
 import { fillAlbumForm, readAlbumChanges } from './album-form.js'
 import { detailUrl, showStatus } from './ui.js'
 
-const id = new URLSearchParams(location.search).get('id')
+const params = new URLSearchParams(location.search)
+const id = params.get('id')
 const album = getAlbum(id)
 const form = document.querySelector('#album-form')
 const error = document.querySelector('#form-error')
@@ -10,7 +11,7 @@ const error = document.querySelector('#form-error')
 if (!album) {
   showStatus('Álbum no disponible.')
 } else {
-  const backToAlbum = detailUrl(album.id)
+  const backToAlbum = detailUrl(album.id, params.get('page'))
   document.querySelector('#cancel-edit').href = backToAlbum
   fillAlbumForm(form, album)
   form.hidden = false

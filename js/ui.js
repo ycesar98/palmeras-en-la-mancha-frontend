@@ -4,8 +4,27 @@ export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => entities[character])
 }
 
-export function detailUrl(id) {
-  return `./album-detail.html?${new URLSearchParams({ id })}`
+const pageRoot = new URL('../pages/', import.meta.url)
+const currency = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' })
+
+function albumPageUrl(filename, id, page) {
+  const url = new URL(filename, pageRoot)
+  url.searchParams.set('id', id)
+  if (page) url.searchParams.set('page', page)
+  return url.href
+}
+
+export function detailUrl(id, page) {
+  return albumPageUrl('album-detail.html', id, page)
+}
+
+export function editUrl(id, page) {
+  return albumPageUrl('album-edit.html', id, page)
+}
+
+export function minimumPrice(prices) {
+  const availablePrices = prices.filter(Number.isFinite)
+  return availablePrices.length ? currency.format(Math.min(...availablePrices) / 100) : null
 }
 
 export function showStatus(message) {

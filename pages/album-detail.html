@@ -11,10 +11,29 @@
 <body>
   <header class="site-header"></header>
 
-  <main class="shell">
-    <a href="./albums.html">Volver al catálogo</a>
+  <main class="shell album-view">
+    <a class="album-action album-action--secondary" id="back-to-catalog" href="./albums.html">Volver al catálogo</a>
     <p id="status" role="status"></p>
-    <div id="album-detail"></div>
+    <article class="album-detail" id="album-detail" aria-labelledby="album-title" hidden>
+      <div class="album-detail__intro">
+        <div class="album-card__cover album-detail__cover">
+          <img id="album-cover" alt="" hidden>
+        </div>
+
+        <div>
+          <h1 id="album-title"></h1>
+          <p class="album-card__artist" id="album-artist"></p>
+          <p class="album-card__meta" id="album-meta"></p>
+          <p class="album-card__price" id="album-price" hidden></p>
+          <a class="album-action" id="edit-album" href="./album-edit.html">Editar álbum</a>
+        </div>
+      </div>
+
+      <section class="album-detail__tracks" id="album-tracks" aria-labelledby="tracks-title" hidden>
+        <h2 id="tracks-title">Canciones</h2>
+        <ol id="track-list"></ol>
+      </section>
+    </article>
   </main>
 
   <footer class="site-footer" id="contacto"></footer>

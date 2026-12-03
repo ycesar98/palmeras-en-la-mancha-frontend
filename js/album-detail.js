@@ -1,25 +1,38 @@
 import { getAlbum } from './api.js'
-import { showStatus } from './ui.js'
+import { editUrl, minimumPrice, showStatus } from './ui.js'
 
 const params = new URLSearchParams(location.search)
 const albumId = params.get('id')
 const album = getAlbum(albumId)
+const page = params.get('page')
+
+if (page) {
+  document.querySelector('#back-to-catalog').href = `./albums.html?${new URLSearchParams({ page })}`
+}
 
 if (!album) {
   showStatus('Álbum no disponible.')
 } else {
-  const title = document.createElement('h1')
-  title.textContent = album.title
-  const albumInfo = document.createElement('p')
-  albumInfo.textContent = `${album.artist}, ${album.genre} (${album.year})`
+  document.querySelector('#album-title').textContent = album.title
+  document.querySelector('#album-artist').textContent = album.artist
+  document.querySelector('#album-meta').textContent = `${album.genre} · ${album.year}`
+  document.querySelector('#edit-album').href = editUrl(album.id, page)
 
-  const albumDetail = document.querySelector('#album-detail')
-  albumDetail.append(title, albumInfo)
+  if (album.cover_url) {
+    const cover = document.querySelector('#album-cover')
+    cover.src = album.cover_url
+    cover.hidden = false
+  }
+
+  const minPrice = minimumPrice(album.prices)
+  if (minPrice) {
+    const price = document.querySelector('#album-price')
+    price.textContent = `Desde ${minPrice}`
+    price.hidden = false
+  }
 
   if (album.tracks.length > 0) {
-    const tracksHeading = document.createElement('h2')
-    tracksHeading.textContent = 'Canciones'
-    const trackList = document.createElement('ol')
+    const trackList = document.querySelector('#track-list')
 
     for (const track of album.tracks) {
       const item = document.createElement('li')
@@ -27,13 +40,10 @@ if (!album) {
       trackList.append(item)
     }
 
-    albumDetail.append(tracksHeading, trackList)
+    document.querySelector('#album-tracks').hidden = false
   }
 
-  const editLink = document.createElement('a')
-  editLink.href = `./album-edit.html?${new URLSearchParams({ id: album.id })}`
-  editLink.textContent = 'Editar álbum'
-  albumDetail.append(editLink)
+  document.querySelector('#album-detail').hidden = false
 
   if (params.get('notice') === 'saved') {
     showStatus('Cambios guardados.')

@@ -23,7 +23,7 @@ document.querySelector('.site-header').innerHTML = `
       aria-label="Buscar por álbum, artista o formato"
     >
     <span class="site-header__search-hint" aria-hidden="true">Álbum, artista o formato</span>
-    <button type="button" aria-label="Buscar">
+    <button type="submit" aria-label="Buscar">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="1.8"
           stroke-linecap="round" aria-hidden="true">
@@ -73,6 +73,11 @@ document.querySelector('.site-footer').innerHTML = `
 
   <p>&copy; 2026 Palmeras en la Mancha Records</p>
 `
+
+// Keep the current page and form data until search is implemented.
+document.querySelector('.site-header__search').addEventListener('submit', event => {
+  event.preventDefault()
+})
 
 const cartButton = document.querySelector('#cart-button')
 
