@@ -1,14 +1,12 @@
-import { getAlbum } from './api.js'
-import { editUrl, minimumPrice, showStatus } from './ui.js'
+import { addCartItem, cheapestFormatIndex, formats, getAlbum, getAlbums, getFormatPrice } from './api.js'
+import { albumCard, catalogPageUrl, editUrl, formatPrice, showStatus } from './ui.js'
 
 const params = new URLSearchParams(location.search)
 const albumId = params.get('id')
 const album = getAlbum(albumId)
 const page = params.get('page')
 
-if (page) {
-  document.querySelector('#back-to-catalog').href = `./albums.html?${new URLSearchParams({ page })}`
-}
+document.querySelector('#back-to-catalog').href = catalogPageUrl(page)
 
 if (!album) {
   showStatus('Álbum no disponible.')
@@ -24,12 +22,8 @@ if (!album) {
     cover.hidden = false
   }
 
-  const minPrice = minimumPrice(album.prices)
-  if (minPrice) {
-    const price = document.querySelector('#album-price')
-    price.textContent = `Desde ${minPrice}`
-    price.hidden = false
-  }
+  showFormatPrices(album.prices)
+  showRecommendations(album, page)
 
   if (album.tracks.length > 0) {
     const trackList = document.querySelector('#track-list')
@@ -45,9 +39,58 @@ if (!album) {
 
   document.querySelector('#album-detail').hidden = false
 
-  if (params.get('notice') === 'saved') {
-    showStatus('Cambios guardados.')
+  if (['created', 'saved'].includes(params.get('notice'))) {
+    showStatus(params.get('notice') === 'created' ? 'Álbum creado.' : 'Cambios guardados.')
     params.delete('notice')
     history.replaceState(null, '', `?${params}`)
+  }
+}
+
+function showRecommendations(album, page) {
+  const recommendations = getAlbums()
+    .filter(other => other.id !== album.id &&
+      other.genre.localeCompare(album.genre, 'es', { sensitivity: 'accent' }) === 0)
+    .slice(0, 4)
+
+  const grid = document.querySelector('#recommended-albums')
+  if (recommendations.length) {
+    grid.innerHTML = recommendations.map(other => albumCard(other, page)).join('')
+  } else {
+    grid.textContent = 'Todavía no hay otros álbumes de este género.'
+  }
+  document.querySelector('#recommendations').hidden = false
+}
+
+function showFormatPrices(prices) {
+  const selector = document.querySelector('#album-formats')
+  const price = document.querySelector('#album-price')
+  const cheapestIndex = cheapestFormatIndex(prices)
+  const addButton = document.querySelector('#add-to-cart')
+  const feedback = document.querySelector('#cart-feedback')
+  addButton.disabled = cheapestIndex === -1
+  addButton.onclick = async () => {
+    const selected = selector.querySelector('input:checked')
+    try {
+      await addCartItem(album.id, formats.indexOf(selected?.value))
+      feedback.textContent = 'Añadido al carrito.'
+    } catch {
+      feedback.textContent = 'No se pudo añadir al carrito.'
+    }
+  }
+  price.textContent = cheapestIndex === -1
+    ? 'Formatos no disponibles.'
+    : formatPrice(prices[cheapestIndex])
+
+  for (const option of selector.querySelectorAll('input')) {
+    const index = formats.indexOf(option.value)
+    const cents = getFormatPrice(prices, index)
+    option.disabled = cents === null
+    if (option.disabled) continue
+
+    option.checked = index === cheapestIndex
+    option.addEventListener('change', () => {
+      feedback.textContent = ''
+      price.textContent = formatPrice(cents)
+    })
   }
 }

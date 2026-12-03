@@ -1,47 +1,59 @@
-import { getAlbum, updateAlbum } from './api.js'
-import { fillAlbumForm, readAlbumChanges } from './album-form.js'
-import { detailUrl, showStatus } from './ui.js'
+import { createAlbum, getAlbum, updateAlbum } from './api.js'
+import { fillAlbumForm, readAlbumForm } from './album-form.js'
+import { catalogPageUrl, detailUrl, showStatus } from './ui.js'
 
 const params = new URLSearchParams(location.search)
-const id = params.get('id')
-const album = getAlbum(id)
+const album = getAlbum(params.get('id'))
+const creating = params.get('new') === '1' && !params.has('id')
+const page = params.get('page')
 const form = document.querySelector('#album-form')
 const error = document.querySelector('#form-error')
 
-if (!album) {
+if (!creating && !album) {
   showStatus('Álbum no disponible.')
 } else {
-  const backToAlbum = detailUrl(album.id, params.get('page'))
-  document.querySelector('#cancel-edit').href = backToAlbum
+  if (creating) {
+    document.title = 'Nuevo álbum · Palmeras en la Mancha Records'
+    document.querySelector('h1').textContent = 'Nuevo álbum'
+    form.querySelector('[type="submit"]').textContent = 'Crear álbum'
+  }
+  document.querySelector('#cancel-edit').href = creating ? catalogPageUrl(page) : detailUrl(album.id, page)
   fillAlbumForm(form, album)
   form.hidden = false
 
-  form.onsubmit = event => {
+  form.onsubmit = async event => {
     event.preventDefault()
     error.textContent = ''
-
-    let changes
+    let fields
     try {
-      changes = readAlbumChanges(form, album)
+      fields = readAlbumForm(form)
     } catch (validationError) {
       error.textContent = validationError.message
       return
     }
 
-    if (!Object.keys(changes).length) {
-      location.assign(backToAlbum)
+    const changes = Object.fromEntries(Object.entries(fields).filter(([key, value]) =>
+      JSON.stringify(value) !== JSON.stringify(album?.[key])
+    ))
+    if (album && !Object.keys(changes).length) {
+      location.assign(detailUrl(album.id, page))
       return
     }
 
+    const submit = form.querySelector('[type="submit"]')
+    submit.disabled = true
+    let savedAlbum = album
     try {
-      updateAlbum(album.id, changes)
+      if (creating) savedAlbum = await createAlbum(fields)
+      else await updateAlbum(album.id, changes)
     } catch {
-      error.textContent = 'No se pudieron guardar los cambios.'
+      submit.disabled = false
+      error.textContent = 'No se pudo guardar el álbum.'
       return
     }
 
-    const destination = new URL(backToAlbum, location.href)
-    destination.searchParams.set('notice', 'saved')
+    const destination = new URL(detailUrl(savedAlbum.id, page))
+    destination.searchParams.set('notice', creating ? 'created' : 'saved')
     location.assign(destination)
   }
 }

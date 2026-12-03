@@ -12,7 +12,16 @@
   <header class="site-header"></header>
 
   <main class="shell catalog-content">
-    <h1>Catálogo de álbumes</h1>
+    <div class="catalog-heading">
+      <h1>Catálogo de álbumes</h1>
+      <a class="album-action" id="new-album" href="./album-edit.html?new=1">Nuevo álbum</a>
+    </div>
+    <div class="catalog-filters" aria-label="Filtros del catálogo" role="group">
+      <label>Artista <select id="filter-artist"><option value="">Todos</option></select></label>
+      <label>Género <select id="filter-genre"><option value="">Todos</option></select></label>
+      <label>Formato <select id="filter-format"><option value="">Todos</option></select></label>
+      <button type="button" class="album-action" id="clear-filters">Limpiar filtros</button>
+    </div>
     <p id="status" role="status"></p>
     <div id="catalog"></div>
     <nav class="catalog-pagination" aria-label="Páginas del catálogo" hidden></nav>

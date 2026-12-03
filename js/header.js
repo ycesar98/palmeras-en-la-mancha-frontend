@@ -1,7 +1,6 @@
-import { formats, getAlbum, getCart } from './api.js'
-import { escapeHtml, openDialog } from './ui.js'
+import { formatLabels, formats, getAlbums, getCart, getFormatPrice, removeCartItem } from './api.js'
+import { escapeHtml, formatPrice, openDialog } from './ui.js'
 
-const currency = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' })
 const homeUrl = new URL('../index.html', import.meta.url)
 const catalogUrl = new URL('../pages/albums.html', import.meta.url)
 const logoUrl = new URL('../Logotipo retro Palmeras en la Mancha.png', import.meta.url)
@@ -14,10 +13,10 @@ document.querySelector('.site-header').innerHTML = `
     >
   </a>
 
-  <form class="site-header__search" role="search">
+  <form class="site-header__search" role="search" action="${catalogUrl}" method="get">
     <input
       id="site-search"
-      name="search"
+      name="q"
       type="search"
       placeholder=" "
       aria-label="Buscar por álbum, artista o formato"
@@ -49,7 +48,15 @@ document.querySelector('.site-header').innerHTML = `
       </svg>
     </button>
 
-    <button class="site-header__cart" id="cart-button" type="button">Carrito</button>
+    <button class="site-header__cart" id="cart-button" type="button" aria-label="Abrir carrito">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 3h3l3 12h11l3-9H6" />
+        <circle cx="9" cy="20" r="1.3" />
+        <circle cx="18" cy="20" r="1.3" />
+      </svg>
+    </button>
   </div>
 `
 
@@ -57,8 +64,10 @@ document.querySelector('.site-footer').innerHTML = `
   <section aria-labelledby="contact-title">
     <h2 id="contact-title">Contacto</h2>
     <address>
-      <p>Email: hola@palmeras-en-la-mancha.example</p>
-      <p>Teléfono: +34 XXX XXX XXX</p>
+      <ul>
+        <li>Email: hola@palmeras-en-la-mancha.example</li>
+        <li>Teléfono: +34 XXX XXX XXX</li>
+      </ul>
     </address>
   </section>
 
@@ -74,24 +83,12 @@ document.querySelector('.site-footer').innerHTML = `
   <p>&copy; 2026 Palmeras en la Mancha Records</p>
 `
 
-// Keep the current page and form data until search is implemented.
-document.querySelector('.site-header__search').addEventListener('submit', event => {
-  event.preventDefault()
+// Reload persisted pages so Back also reflects local catalog and cart changes.
+window.addEventListener('pageshow', event => {
+  if (event.persisted) location.reload()
 })
 
-const cartButton = document.querySelector('#cart-button')
-
-cartButton.setAttribute('aria-label', 'Abrir carrito')
-cartButton.innerHTML = `
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-       stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-       stroke-linejoin="round" aria-hidden="true">
-    <path d="M2 3h3l3 12h11l3-9H6" />
-    <circle cx="9" cy="20" r="1.3" />
-    <circle cx="18" cy="20" r="1.3" />
-  </svg>
-`
-cartButton.addEventListener('click', openCart)
+document.querySelector('#cart-button').addEventListener('click', openCart)
 
 const userButton = document.querySelector('.site-header__user')
 
@@ -102,27 +99,49 @@ userButton.addEventListener('click', () => {
   `)
 })
 
-function openCart() {
-  const items = getCart()
-    .map(item => ({ ...item, album: getAlbum(item.albumId) }))
-    .filter(item => item.album?.prices[item.formatIndex] != null)
+async function openCart() {
+  let cart
+  try {
+    cart = await getCart()
+  } catch {
+    openDialog('Tu carrito', '<p>No se pudo cargar el carrito.</p><button type="button" data-close>Cerrar</button>')
+    return
+  }
+  const albums = getAlbums()
+  const items = cart
+    .map(item => ({ ...item, album: albums.find(album => album.id === item.albumId) }))
+    .filter(item => getFormatPrice(item.album?.prices, item.formatIndex) !== null)
 
   const total = items.reduce((sum, item) =>
     sum + item.album.prices[item.formatIndex] * item.quantity, 0
   )
 
-  openDialog('Tu carrito', `
+  const dialog = openDialog('Tu carrito', `
     ${items.length ? `
       <ul>
         ${items.map(item => `
           <li>
-            ${escapeHtml(item.album.title)} · ${formats[item.formatIndex]}
-            · Cantidad: ${escapeHtml(item.quantity)}
+            ${escapeHtml(item.album.title)} · ${formatLabels[formats[item.formatIndex]]}
+            · ${escapeHtml(item.quantity)} × ${formatPrice(item.album.prices[item.formatIndex])}
+            <button class="album-action" type="button" data-remove="${escapeHtml(item.albumId)}"
+              data-format="${item.formatIndex}" aria-label="Quitar ${escapeHtml(item.album.title)} en ${formatLabels[formats[item.formatIndex]]}">Quitar</button>
           </li>
         `).join('')}
       </ul>
-      <p><strong>Total ${currency.format(total / 100)}</strong></p>
+      <p><strong>Total ${formatPrice(total)}</strong></p>
     ` : '<p>El carrito está vacío.</p>'}
+    <p role="alert"></p>
     <button type="button" data-close autofocus>Cerrar</button>
   `)
+  dialog.querySelectorAll('[data-remove]').forEach(button => {
+    button.onclick = async () => {
+      try {
+        await removeCartItem(button.dataset.remove, Number(button.dataset.format))
+        await openCart()
+        dialog.querySelector('[data-remove], [data-close]').focus()
+      } catch {
+        dialog.querySelector('[role="alert"]').textContent = 'No se pudo actualizar el carrito.'
+      }
+    }
+  })
 }

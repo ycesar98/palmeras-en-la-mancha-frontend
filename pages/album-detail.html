@@ -24,8 +24,51 @@
           <h1 id="album-title"></h1>
           <p class="album-card__artist" id="album-artist"></p>
           <p class="album-card__meta" id="album-meta"></p>
-          <p class="album-card__price" id="album-price" hidden></p>
-          <a class="album-action" id="edit-album" href="./album-edit.html">Editar álbum</a>
+          <fieldset class="album-formats" id="album-formats">
+            <legend>Formato</legend>
+            <div class="album-formats__options">
+              <label class="album-formats__option">
+                <input type="radio" name="album-format" value="Vinyl">
+                <span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="2" />
+                    <path d="M12 6a6 6 0 0 0-6 6m6 6a6 6 0 0 0 6-6" />
+                  </svg>
+                  Vinilo
+                </span>
+              </label>
+              <label class="album-formats__option">
+                <input type="radio" name="album-format" value="CD">
+                <span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="2.5" />
+                    <path d="m7 7 2 2m6 6 2 2" />
+                  </svg>
+                  CD
+                </span>
+              </label>
+              <label class="album-formats__option">
+                <input type="radio" name="album-format" value="Digital">
+                <span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" />
+                  </svg>
+                  Digital
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <p class="album-card__price" id="album-price" role="status"></p>
+          <div class="form-actions">
+            <button class="album-action" id="add-to-cart" type="button">Añadir al carrito</button>
+            <a class="album-action album-action--secondary" id="edit-album" href="./album-edit.html">Editar álbum</a>
+          </div>
+          <p id="cart-feedback" role="status"></p>
         </div>
       </div>
 
@@ -34,6 +77,11 @@
         <ol id="track-list"></ol>
       </section>
     </article>
+
+    <section id="recommendations" aria-labelledby="recommendations-title" hidden>
+      <h2 id="recommendations-title">Álbumes recomendados</h2>
+      <div class="album-grid" id="recommended-albums"></div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contacto"></footer>
